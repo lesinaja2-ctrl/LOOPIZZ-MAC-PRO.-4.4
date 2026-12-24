@@ -1,0 +1,1841 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panduan Lengkap Loopizz Pro v4.0 — Dokumentasi &amp; Tutorial Resmi Pengguna</title>
+  <style>
+    :root {
+      --bg-page: #09090b;
+      --bg-surface: #111116;
+      --bg-card: #16161d;
+      --bg-elevated: #1e1e28;
+      --bg-code: #0b0b10;
+      --border: #272734;
+      --border-strong: #3a3a4d;
+      --text-main: #f4f4f5;
+      --text-muted: #a1a1aa;
+      --text-soft: #71717a;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+      --accent-border: rgba(245, 158, 11, 0.35);
+      --cyan: #22d3ee;
+      --cyan-soft: rgba(34, 211, 238, 0.12);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.13);
+      --rose: #f43f5e;
+      --rose-soft: rgba(244, 63, 94, 0.13);
+      --violet: #a78bfa;
+      --violet-soft: rgba(167, 139, 250, 0.13);
+      --shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.65);
+      --radius: 16px;
+    }
+
+    html[data-theme="light"] {
+      --bg-page: #f4f5f7;
+      --bg-surface: #ffffff;
+      --bg-card: #ffffff;
+      --bg-elevated: #f8fafc;
+      --bg-code: #0f172a;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --accent: #d97706;
+      --accent-soft: rgba(217, 119, 6, 0.1);
+      --accent-border: rgba(217, 119, 6, 0.35);
+      --cyan: #0284c7;
+      --cyan-soft: rgba(2, 132, 199, 0.1);
+      --emerald: #059669;
+      --emerald-soft: rgba(5, 150, 105, 0.1);
+      --rose: #e11d48;
+      --rose-soft: rgba(225, 29, 72, 0.1);
+      --violet: #7c3aed;
+      --violet-soft: rgba(124, 58, 237, 0.1);
+      --shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(245, 158, 11, 0.08), transparent 36%),
+        radial-gradient(circle at 88% 10%, rgba(34, 211, 238, 0.07), transparent 32%),
+        var(--bg-page);
+      color: var(--text-main);
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--bg-surface) 86%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0ea5e9, #2563eb 55%, #f59e0b);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 18px rgba(14, 165, 233, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .version-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-wrap svg {
+      position: absolute;
+      left: 11px;
+      color: var(--text-soft);
+      pointer-events: none;
+    }
+
+    .search-input {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 8px 12px 8px 34px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      width: 260px;
+      outline: none;
+      transition: border-color 0.2s, width 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      width: 300px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      transition: all 0.18s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #09090b;
+      border-color: rgba(251, 191, 36, 0.5);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.07);
+    }
+
+    /* Layout */
+    .layout {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+      display: grid;
+      grid-template-columns: 290px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: sticky;
+      top: 84px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      max-height: calc(100vh - 108px);
+      overflow-y: auto;
+      box-shadow: var(--shadow);
+    }
+
+    .sidebar-label {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-soft);
+      margin: 12px 8px 6px;
+    }
+
+    .sidebar-label:first-child {
+      margin-top: 2px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      font-size: 0.81rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: all 0.15s ease;
+      margin-bottom: 2px;
+    }
+
+    .nav-link:hover {
+      background: var(--bg-elevated);
+      color: var(--text-main);
+    }
+
+    .nav-link.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+    }
+
+    .nav-num {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      width: 22px;
+      height: 22px;
+      display: grid;
+      place-items: center;
+      border-radius: 6px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .nav-link.active .nav-num {
+      background: var(--accent);
+      color: #09090b;
+      border-color: var(--accent);
+    }
+
+    /* Content Area */
+    .content {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      min-width: 0;
+    }
+
+    /* Hero Banner */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-elevated) 100%);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 34px 36px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      top: -80px;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.18), transparent 68%);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--cyan);
+      background: var(--cyan-soft);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.65rem, 2.8vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      max-width: 820px;
+      margin-bottom: 22px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+    }
+
+    .stat-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px 14px;
+    }
+
+    .stat-val {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--accent);
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+
+    .stat-lbl {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Section Card */
+    .doc-section {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 30px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 86px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .sec-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      font-size: 1.2rem;
+    }
+
+    .sec-icon.cyan {
+      background: var(--cyan-soft);
+      color: var(--cyan);
+      border-color: rgba(34, 211, 238, 0.35);
+    }
+
+    .sec-icon.emerald {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .sec-icon.violet {
+      background: var(--violet-soft);
+      color: var(--violet);
+      border-color: rgba(167, 139, 250, 0.35);
+    }
+
+    .sec-icon.rose {
+      background: var(--rose-soft);
+      color: var(--rose);
+      border-color: rgba(244, 63, 94, 0.35);
+    }
+
+    .doc-section h2 {
+      font-size: 1.32rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .section-desc {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    h3 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin: 20px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-main);
+    }
+
+    h3:first-of-type {
+      margin-top: 0;
+    }
+
+    p {
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    ul, ol {
+      margin: 8px 0 14px 20px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    strong {
+      color: var(--text-main);
+    }
+
+    /* Cards & Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin: 12px 0 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin: 12px 0 18px;
+    }
+
+    .sub-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+
+    .sub-card-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Callouts */
+    .callout {
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin: 14px 0;
+      border: 1px solid;
+      font-size: 0.86rem;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .callout-amber {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+
+    .callout-cyan {
+      background: var(--cyan-soft);
+      border-color: rgba(34, 211, 238, 0.35);
+    }
+
+    .callout-emerald {
+      background: var(--emerald-soft);
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .callout-rose {
+      background: var(--rose-soft);
+      border-color: rgba(244, 63, 94, 0.35);
+    }
+
+    .callout-icon {
+      font-size: 1.15rem;
+      line-height: 1.3;
+      flex-shrink: 0;
+    }
+
+    /* Code & Copy Block */
+    .code-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg-code);
+      color: #34d399;
+      border: 1px solid var(--border-strong);
+      border-radius: 11px;
+      padding: 10px 14px;
+      margin: 10px 0 14px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.84rem;
+      overflow-x: auto;
+    }
+
+    code.inline {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.82em;
+      color: var(--accent);
+    }
+
+    .copy-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f4f4f5;
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.15s;
+    }
+
+    .copy-btn:hover {
+      background: var(--accent);
+      color: #09090b;
+      border-color: var(--accent);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-req {
+      background: var(--rose-soft);
+      color: var(--rose);
+      border: 1px solid rgba(244, 63, 94, 0.35);
+    }
+
+    .badge-opt {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .badge-rec {
+      background: var(--cyan-soft);
+      color: var(--cyan);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+    }
+
+    .badge-new {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin: 14px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      text-align: left;
+    }
+
+    th {
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      font-weight: 700;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-muted);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Filter Pills for API Table */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 10px 0 6px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      color: #09090b;
+      border-color: var(--accent);
+    }
+
+    /* Steps Timeline */
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 12px 0;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 14px 16px;
+    }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #09090b;
+      font-weight: 800;
+      font-size: 0.82rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Interactive Bitrate Estimator */
+    .estimator-box {
+      background: var(--bg-card);
+      border: 1px solid var(--accent-border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin: 16px 0;
+    }
+
+    .estimator-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .estimator-controls label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .estimator-controls select,
+    .estimator-controls input {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .estimator-result {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Menu Pill Grid */
+    .menu-tabs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 18px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .feature-card:hover {
+      border-color: var(--accent-border);
+      transform: translateY(-2px);
+    }
+
+    .feature-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .feature-card h4 {
+      font-size: 0.98rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    .workflow-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .wf-node {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-top: 3px solid var(--accent);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .wf-node small {
+      display: block;
+      font-weight: 500;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+    }
+
+    .wf-arrow {
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 24px;
+      color: var(--text-soft);
+      font-size: 0.8rem;
+      border-top: 1px solid var(--border);
+      margin-top: 12px;
+    }
+
+    .hidden-by-search {
+      display: none !important;
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        position: static;
+        max-height: none;
+      }
+      .search-input {
+        width: 180px;
+      }
+    }
+
+    /* Print / Save PDF Styling */
+    @media print {
+      * {
+        box-shadow: none !important;
+      }
+      body, html {
+        background: #ffffff !important;
+        color: #111827 !important;
+      }
+      .topbar, .sidebar, .copy-btn, .filter-bar, .estimator-box select, .estimator-box input {
+        display: none !important;
+      }
+      .layout {
+        display: block !important;
+        padding: 0 !important;
+      }
+      .doc-section, .hero, .sub-card, .feature-card {
+        background: #ffffff !important;
+        border-color: #d1d5db !important;
+        break-inside: avoid;
+      }
+      p, li, td {
+        color: #374151 !important;
+      }
+      h1, h2, h3, h4, strong, th {
+        color: #000000 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 2l4 4-4 4"></path>
+            <path d="M3 11v-1a4 4 0 0 1 4-4h14"></path>
+            <path d="M7 22l-4-4 4-4"></path>
+            <path d="M21 13v1a4 4 0 0 1-4 4H3"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">
+            Loopizz Pro
+            <span class="version-tag">v4.0 GUIDE</span>
+          </div>
+          <div class="brand-sub">Tutorial Lengkap Cara Pemakaian: Studio Loop, Murotal Studio, Overstem, Suno V6 &amp; Render Live YT</div>
+        </div>
+      </a>
+
+      <div class="topbar-actions">
+        <div class="search-wrap">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input id="searchInput" class="search-input" type="search" placeholder="Cari tutorial (Murotal, Hardsub, Live YT, Suno, Overstem)..." />
+        </div>
+        <button id="themeToggleBtn" class="btn" type="button" title="Ganti Mode Terang / Gelap">
+          <span id="themeIcon">☀️</span>
+          <span id="themeLabel">Mode Terang</span>
+        </button>
+        <button class="btn btn-primary" type="button" onclick="window.print()">
+          🖨️ Cetak / Simpan PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="top" class="layout">
+    <!-- Sidebar TOC -->
+    <aside class="sidebar" aria-label="Daftar Isi Panduan">
+      <div class="sidebar-label">Persiapan Awal</div>
+      <a class="nav-link active" href="#sec-instalasi"><span class="nav-num">1</span>Instalasi, FFmpeg &amp; Temp</a>
+      <a class="nav-link" href="#sec-lisensi"><span class="nav-num">2</span>Aktivasi Lisensi HWID</a>
+      <a class="nav-link" href="#sec-apikey"><span class="nav-num">3</span>API Key &amp; Brankas AES-256</a>
+
+      <div class="sidebar-label">Studio Video &amp; Murotal</div>
+      <a class="nav-link" href="#sec-workspace"><span class="nav-num">4</span>Workspace (Studio Loop)</a>
+      <a class="nav-link" href="#sec-murotal"><span class="nav-num">5</span>Murotal Studio (Qur'an &amp; Sub)</a>
+      <a class="nav-link" href="#sec-mastering"><span class="nav-num">6</span>Mastering &amp; Timeline</a>
+      <a class="nav-link" href="#sec-merger"><span class="nav-num">7</span>Merger Audio Multi-Track</a>
+      <a class="nav-link" href="#sec-metadata"><span class="nav-num">8</span>Smart Metadata &amp; Tag Lagu</a>
+      <a class="nav-link" href="#sec-render"><span class="nav-num">9</span>Render, Live YT &amp; Bitrate</a>
+
+      <div class="sidebar-label">Riset, AI Musik &amp; Publish</div>
+      <a class="nav-link" href="#sec-riset"><span class="nav-num">10</span>Riset YT &amp; Suno DL</a>
+      <a class="nav-link" href="#sec-downloads"><span class="nav-num">11</span>List Download &amp; Cut Audio</a>
+      <a class="nav-link" href="#sec-overstem"><span class="nav-num">12</span>Overstem &amp; Studio Lirik</a>
+      <a class="nav-link" href="#sec-songmaker"><span class="nav-num">13</span>Buat Lagu AI (Suno V6)</a>
+      <a class="nav-link" href="#sec-youtube"><span class="nav-num">14</span>Upload YT &amp; Alur Kerja</a>
+      <a class="nav-link" href="#sec-tips"><span class="nav-num">15</span>Tips &amp; Troubleshooting</a>
+    </aside>
+
+    <!-- Main Documentation -->
+    <main class="content">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="hero-eyebrow">📘 Buku Panduan &amp; Tutorial Resmi Pengguna — Loopizz Pro v4.0</div>
+        <h1>Panduan Lengkap Cara Pemakaian Loopizz Pro v4.0</h1>
+        <p>
+          Tutorial praktis langkah demi langkah mulai dari instalasi, aktivasi lisensi 1 Hardware ID (HWID), konfigurasi Multi-API Key Pool, produksi video looping reguler &amp; <strong>Murotal Studio</strong> (Ayat Al-Qur'an, Terjemah Multi-Bahasa, Aligner, 18 Efek Audio Masjid, Hardsub ASS Turbo &amp; Softsub <code class="inline">.srt</code>), Overstem siap Suno, AI Song Maker Suno V6, hingga Render Profil <strong>Live YT</strong> &amp; Upload YouTube.
+        </p>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-val">10+ Modul</div>
+            <div class="stat-lbl">Studio &amp; Murotal Terintegrasi</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val">114 Surah</div>
+            <div class="stat-lbl">Murotal + Ratusan Bahasa Terjemah</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val">18 Preset</div>
+            <div class="stat-lbl">Efek Audio Masjid &amp; 16 EQ Mastering</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val">35+ Efek</div>
+            <div class="stat-lbl">Partikel, 14 Spektrum &amp; 13 Filter</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val">Suno V6</div>
+            <div class="stat-lbl">Buat Lagu AI, Cover &amp; Overstem</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 1: INSTALASI, FFMPEG & TEMP -->
+      <section id="sec-instalasi" class="doc-section">
+        <div class="section-head">
+          <div class="section-title-wrap">
+            <div class="sec-icon">⚙️</div>
+            <div>
+              <h2>1. Persyaratan Sistem, Instalasi, FFmpeg &amp; Pembersih Temp</h2>
+              <div class="section-desc">Persiapan PC, cara menjalankan aplikasi, dan merawat ruang penyimpanan</div>
+            </div>
+          </div>
+          <span class="badge badge-req">Langkah Awal</span>
+        </div>
+
+        <h3>1.1 Spesifikasi Minimum PC / Laptop</h3>
+        <div class="grid-3">
+          <div class="sub-card">
+            <div class="sub-card-title">💻 Sistem Operasi &amp; CPU</div>
+            <p>Windows 10 / 11 64-bit (mendukung macOS 12+ &amp; Linux). CPU minimal <strong>4 Core</strong> (disarankan 6–8+ Core untuk render paralel multi-worker lebih cepat).</p>
+          </div>
+          <div class="sub-card">
+            <div class="sub-card-title">🧠 RAM &amp; GPU</div>
+            <p>RAM minimal <strong>8 GB</strong> (16 GB+ untuk 4K &amp; efek berat). Mendukung akselerasi GPU <strong>NVIDIA NVENC, Intel QSV, AMD AMF, &amp; Apple VideoToolbox</strong>.</p>
+          </div>
+          <div class="sub-card">
+            <div class="sub-card-title">💾 Ruang Penyimpanan</div>
+            <p>Minimal <strong>5 GB</strong> kosong untuk aplikasi. Untuk render berdurasi panjang (2–10 jam), siapkan <strong>15–40 GB</strong> ruang kosong di drive tujuan.</p>
+          </div>
+        </div>
+
+        <h3>1.2 Ketersediaan Mesin FFmpeg &amp; Cara Menjalankan Aplikasi</h3>
+        <div class="grid-3">
+          <div class="sub-card">
+            <div class="sub-card-title">🚀 Versi Portable / Installer (.exe) <span class="badge badge-opt">Ter-bundle</span></div>
+            <p>Simpan <code class="inline">Loopizz Pro.exe</code> di folder khusus (misal <code class="inline">D:\LoopizzPro\</code>) lalu klik 2x. <strong>FFmpeg &amp; FFprobe sudah tertanam otomatis</strong> di dalam aplikasi sehingga tidak perlu install manual.</p>
+          </div>
+          <div class="sub-card">
+            <div class="sub-card-title">🖥️ Versi Launcher (.bat)</div>
+            <p>Pastikan Node.js LTS terpasang, lalu klik 2x <code class="inline">Buka_Loopizz_Pro.bat</code>. Biarkan jendela CMD tetap terbuka selama aplikasi digunakan.</p>
+          </div>
+          <div class="sub-card">
+            <div class="sub-card-title">🔧 Install FFmpeg Manual (Jika Diminta)</div>
+            <p>Jika tombol Cek Sistem merah pada versi launcher, jalankan perintah ini di CMD/PowerShell atau ekstrak ke <code class="inline">C:\ffmpeg\bin\ffmpeg.exe</code>:</p>
+            <div class="code-box" style="margin-bottom:0;">
+              <span>winget install Gyan.FFmpeg</span>
+              <button class="copy-btn" type="button" data-copy="winget install Gyan.FFmpeg">Salin</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout callout-emerald">
+          <span class="callout-icon">✅</span>
+          <div>
+            <strong>Cek Kesiapan Sistem &amp; Pembersih Sampah Temp:</strong><br>
+            1. Klik tombol <strong>Cek Sistem / Siap Digunakan</strong> di pojok kanan atas TopBar untuk memastikan FFmpeg, CPU, RAM, dan GPU siap dipakai.<br>
+            2. Setelah banyak merender atau memproses audio, buka <strong>Pengaturan (⚙️)</strong> &rarr; gulir ke <strong>Pembersihan Sampah Folder Temp</strong> &rarr; klik <strong>Bersihkan Sampah Temp Sekarang</strong> untuk menghapus sisa cache di <code class="inline">AppData\Local\Temp</code> tanpa menghapus hasil export Anda.
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: LISENSI HWID -->
+      <section id="sec-lisensi" class="doc-section">
+        <div class="section-head">
+          <div class="section-title-wrap">
+            <div class="sec-icon cyan">🔐</div>
+            <div>
+              <h2>2. Aktivasi Lisensi Key (Sistem 1 Hardware ID)</h2>
+              <div class="section-desc">Setiap lisensi terikat unik &amp; aman ke 1 perangkat komputer (HWID)</div>
+            </div>
+          </div>
+          <span class="badge badge-req">Wajib Saat Pertama Buka</span>
+        </div>
+
+        <div class="step-list">
+          <div class="step-item">
+            <div class="step-num">1</div>
+            <div>
+              <strong>Salin Hardware ID (HWID):</strong> Saat aplikasi pertama kali dibuka, muncul layar aktivasi. Klik tombol <strong>Salin HWID</strong> (format: <code class="inline">LPZ-XXXX-XXXX-XXXX-XXXX</code>).
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">2</div>
+            <div>
+              <strong>Pilih Paket &amp; Kirim HWID ke Penjual:</strong> Kirim kode HWID beserta email Anda ke penjual/admin untuk mendapatkan kunci sesuai paket: <strong>Trial 1 Jam</strong>, <strong>Trial 6 Jam</strong>, <strong>1 Hari (24 Jam)</strong>, <strong>3 Hari</strong>, <strong>1 Minggu (7 Hari)</strong>, <strong>1 Bulan (30 Hari)</strong>, <strong>Pro Lifetime</strong>, atau <strong>Studio Lifetime</strong>.
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">3</div>
+            <div>
+              <strong>Aktifkan Lisensi:</strong> Masukkan <strong>Email Pembeli</strong> yang sama dengan pendaftaran, tempel <strong>Kunci Lisensi</strong> (contoh: <code class="inline">LPZ-PRO-...</code> atau <code class="inline">LPZ-TRIAL24H-...</code>), lalu klik <strong>Aktifkan Lisensi</strong>.
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">4</div>
+            <div>
+              <strong>Pantau Masa Aktif:</strong> Indikator status &amp; hitung mundur (untuk paket berjangka) tampil di TopBar (<code class="inline">PAKET · ...</code> atau <code class="inline">LIFETIME</code>). Klik kapan saja untuk memperpanjang atau mengganti kunci.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: API KEY (WAJIB VS OPSIONAL) -->
+      <section id="sec-apikey" class="doc-section">
+        <div class="section-head">
+          <div class="section-title-wrap">
+            <div class="sec-icon violet">🔑</div>
+            <div>
+              <h2>3. Pengaturan API Key &amp; Brankas Terenkripsi AES-256-GCM</h2>
+              <div class="section-desc">Mendukung Multi-API Key Pool (banyak key per baris) dengan rotasi kuota otomatis</div>
+            </div>
+          </div>
+          <span class="badge badge-opt">Terkunci ke HWID</span>
+        </div>
+
+        <div class="callout callout-cyan">
+          <span class="callout-icon">💡</span>
+          <div>
+            <strong>Catatan Penting:</strong> Untuk membuat video looping, <strong>Murotal Studio (terjemah resmi non-AI &amp; edit cue manual)</strong>, mastering, merger audio, Suno DL, potong audio, suntik metadata, dan render ke MP4/MKV, <strong>TIDAK WAJIB mengisi API Key</strong>. API Key hanya diperlukan untuk fitur AI, generator lagu Suno, penyelarasan Whisper AI, atau Upload YouTube.
+          </div>
+        </div>
+
+        <div class="filter-bar" aria-label="Filter Status API Key">
+          <button class="filter-btn active" type="button" data-api-filter="all">Semua API &amp; Token (8)</button>
+          <button class="filter-btn" type="button" data-api-filter="wajib">Wajib (Untuk Fitur Tertentu)</button>
+          <button class="filter-btn" type="button" data-api-filter="opsional">Opsional / Peningkat Fitur</button>
+        </div>
+
+        <div class="table-wrap">
+          <table id="apiTable">
+            <thead>
+              <tr>
+                <th>Nama API Key / Token</th>
+                <th>Status</th>
+                <th>Lokasi Input</th>
+                <th>Fungsi &amp; Keterangan</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-api-type="wajib">
+                <td><strong>Kie.ai API Key</strong></td>
+                <td><span class="badge badge-req">Wajib untuk Buat Lagu</span></td>
+                <td>Pengaturan (⚙️) / Menu <em>Buat Lagu</em></td>
+                <td>Menggerakkan <strong>AI Song Maker (Suno V6 s/d V3.5 &amp; Cover Audio)</strong>. Mendukung banyak key (1 key per baris) agar otomatis pindah ke key cadangan saat kredit habis.</td>
+              </tr>
+              <tr data-api-type="opsional">
+                <td><strong>OpenRouter API Key</strong><br><code class="inline">sk-or-v1-...</code></td>
+                <td><span class="badge badge-rec">Opsional · Disarankan</span></td>
+                <td>Pengaturan (⚙️)</td>
+                <td>Analisa AI di menu <em>Riset YT</em> &amp; pembuat lirik di <em>Buat Lagu</em>. Bisa memilih model: Gemini 2.5 Flash / Lite, Gemini 3 Flash, GPT-4o Mini, DeepSeek V3, atau Llama 3.3 70B.</td>
+              </tr>
+              <tr data-api-type="opsional">
+                <td><strong>Custom Gemini API Key</strong><br><code class="inline">AIzaSy...</code></td>
+                <td><span class="badge badge-rec">Opsional · Disarankan</span></td>
+                <td>Pengaturan (⚙️)</td>
+                <td>Untuk <strong>Ekstrak Lirik AI</strong> di <em>Overstem (Studio Lirik)</em>, membuat judul/deskripsi/konsep thumbnail AI di <em>Upload YT</em>, serta fallback <em>Auto Lirik</em>. Gratis di <code class="inline">aistudio.google.com/app/apikey</code>.</td>
+              </tr>
+              <tr data-api-type="wajib">
+                <td><strong>Groq API Key</strong><br><code class="inline">gsk_...</code></td>
+                <td><span class="badge badge-req">Wajib jika Auto Lirik Groq</span></td>
+                <td>Pengaturan (⚙️) / Tab <em>Auto Lirik</em></td>
+                <td>Transkripsi Whisper super cepat untuk membuat lirik karaoke tersinkronisasi otomatis di <em>Workspace</em>. Gratis di <code class="inline">console.groq.com/keys</code>.</td>
+              </tr>
+              <tr data-api-type="opsional">
+                <td><strong>Token Hugging Face</strong><br><code class="inline">hf_...</code></td>
+                <td><span class="badge badge-rec">Untuk Murotal Aligner</span></td>
+                <td><em>Murotal</em> &rarr; tombol <strong>Pengaturan</strong></td>
+                <td>Dipakai saat klik <strong>Sinkronkan</strong> di <em>Murotal Studio</em> untuk menyelaraskan timestamp ayat otomatis dengan Whisper AI. Gratis di <code class="inline">huggingface.co/settings/tokens</code>.</td>
+              </tr>
+              <tr data-api-type="opsional">
+                <td><strong>YouTube Data API v3 Key</strong><br><code class="inline">AIzaSy...</code></td>
+                <td><span class="badge badge-opt">Opsional</span></td>
+                <td>Pengaturan (⚙️)</td>
+                <td>Mempercepat pengambilan statistik resmi (Like, Komentar, Subscriber) di <em>Riset YT</em>. Tanpa key pun Riset YT tetap jalan (mode Zero-Key).</td>
+              </tr>
+              <tr data-api-type="opsional">
+                <td><strong>YouTube Session Cookie</strong></td>
+                <td><span class="badge badge-opt">Opsional · Kosongkan di .exe</span></td>
+                <td>Pengaturan (⚙️)</td>
+                <td>Tidak perlu diisi di aplikasi Windows (<code class="inline">.exe</code>). Hanya diperlukan jika mengunduh video YouTube dengan pembatasan login / usia 18+.</td>
+              </tr>
+              <tr data-api-type="wajib">
+                <td><strong>OAuth 2.0 YouTube</strong><br>(<code class="inline">youtube.json</code> / Client ID + Secret)</td>
+                <td><span class="badge badge-req">Wajib Khusus Upload YT</span></td>
+                <td>Tombol <strong>Upload YT</strong> (TopBar)</td>
+                <td>Kredensial resmi Google Cloud Console untuk menghubungkan channel YouTube Anda.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Cara Mengisi &amp; Mengecek API Key</h3>
+        <ol>
+          <li>Klik tombol <strong>Pengaturan (⚙️)</strong> di pojok kanan atas TopBar.</li>
+          <li>Pilih tema tampilan favorit: <strong>Dark Studio</strong>, <strong>Cyber Slate</strong>, <strong>OLED Pure Black</strong>, atau <strong>Midnight Blue</strong>.</li>
+          <li>Masukkan satu atau beberapa API Key (pisahkan dengan baris baru untuk fitur rotasi otomatis), lalu klik <strong>Cek Semua API Key</strong>.</li>
+          <li>Pilih <strong>Sample Rate Master</strong> (default <code class="inline">48,000 Hz</code> untuk video reguler) lalu klik <strong>Simpan Pengaturan</strong>.</li>
+        </ol>
+      </section>
+
+      <!-- SECTION 4: WORKSPACE -->
+      <section id="sec-workspace" class="doc-section">
+        <div class="section-head">
+          <div class="section-title-wrap">
+            <div class="sec-icon">🎬</div>
+            <div>
+              <h2>4. Menu Workspace (Studio Pembuatan Video Loop)</h2>
+              <div class="section-desc">Panel Kiri: Preview &amp; Input Bahan · Panel Kanan: 7 Tab Inspector Real-Time</div>
+            </div>
+          </div>
+        </div>
+
+        <h3>4.1 Mengisi Bahan di Panel Kiri</h3>
+        <div class="grid-2">
+          <div class="sub-card">
+            <div class="sub-card-title">🎞️ Tab Media Input (1. Video &amp; Gambar)</div>
+            <ul>
+              <li><strong>Intro Media (Opsional):</strong> Masukkan video atau gambar pembuka yang hanya diputar <strong>1 kali di awal</strong> sebelum looping utama. Atur kecepatan (<code class="inline">0.25x–4.0x</code>) dan transisi halus Intro &rarr; Video Utama.</li>
+              <li><strong>Media Utama (Auto Loop):</strong> Upload 1 atau banyak video (<code class="inline">.mp4/.mov/.mkv</code>) maupun gambar (<code class="inline">.jpg/.png</code>). Atur urutan, mute/volume audio asli video, speed per klip atau massal, serta durasi tampil gambar.</li>
+            </ul>
+          </div>
+
+          <div class="sub-card">
+            <div class="sub-card-title">🎵 Tab Audio &amp; Sound FX (2 &amp; 3)</div>
+            <ul>
+              <li><strong>Input Audio &amp; Musik:</strong> Masukkan daftar lagu atau audio murotal (<code class="inline">.mp3/.wav/.m4a/.flac/.ogg</code>). Urutan lagu otomatis membentuk daftar Timestamp. Jika ada Intro, pilih audio mulai <em>dari awal</em> atau <em>setelah Intro selesai</em>.</li>
+              <li><strong>Sound FX &amp; Suara Alam:</strong> Aktifkan suara alam bawaan (<em>Hujan, Api Unggun, Ombak Pantai, Vinyl Crackle, Aliran Sungai</em>) atau upload file Sound FX custom dan atur volumenya.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>4.2 Mengatur Visual di Panel Kanan (7 Tab Inspector Real-Time)</h3>
+        <div class="menu-tabs-grid">
+          <div class="feature-card">
+            <span class="feature-tag">Tab 1 · Spektrum</span>
+            <h4>Spektrum Audio (14 Gaya)</h4>
+            <p>Pilih engine <strong>Fast Loop</strong> (super cepat) atau <strong>Audio Reactive</strong> (FFT nyata). Tersedia 14 gaya (<em>Solid Bars, Mirror Bars, LED VU Meter, Neon Wave, Radial Circle 360°, Mandala Flower, Particle Fountain</em>, dll.), posisi, 6 skema warna/Custom Hex, sensitivitas &amp; glow.</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-tag">Tab 2 · Timestamp</span>
+            <h4>Timestamp &amp; Tracklist</h4>
+            <p>Tampilkan judul lagu otomatis di video: mode <strong>Single</strong> (Now Playing + sisa waktu) atau <strong>Full</strong> (1–4 kolom). Tersedia 6 gaya (seperti <em>Glass Badge</em>), edit judul langsung, dan salin chapter untuk deskripsi YouTube.</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-tag">Tab 3 · Teks Video</span>
+            <h4>Teks Overlay &amp; Watermark</h4>
+            <p>Tambahkan nama channel, judul, atau kutipan. Atur posisi bebas, ukuran huruf, warna, opasitas, kotak latar, <strong>waktu mulai (detik)</strong>, dan <strong>durasi tampil (detik)</strong>.</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-tag">Tab 4 · Logo <span class="badge badge-new">Baru</span></span>
+            <h4>Logo Overlay Video</h4>
+            <p>Upload logo channel (<code class="inline">PNG/WebP/JPG</code> transparan), pilih posisi instan (<em>Kiri Atas, Kanan Atas, Kiri Bawah, Kanan Bawah, Tengah</em>) atau geser koordinat X/Y bebas, serta atur ukuran, opasitas, dan padding tepi.</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-tag">Tab 5 · Efek &amp; Loop</span>
+            <h4>Seamless, 35+ Partikel &amp; 13 Filter</h4>
+            <p>Aktifkan <em>Video Seamless Crossfade</em> &amp; <em>Audio Zero-Click Loop</em>. Pilih <strong>35+ Efek Partikel</strong> (Kilau Berlian, Glitter Pelangi, Cahaya Emas, Hujan, Salju, Sakura, Kunang-Kunang, Lentera, Aurora, Nebula, dll.), <strong>Beat-Reactive Zoom/Glow</strong>, dan <strong>13 Color Filter</strong> (Warm Lo-Fi, Teal-Orange, Cyberpunk, Anime, Film 35mm Grain, VHS Glitch, dll.).</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-tag">Tab 6 · Auto Lirik</span>
+            <h4>Auto Lirik &amp; Karaoke</h4>
+            <p>Masukkan Groq API Key (atau Gemini fallback), pilih lagu aktif lalu klik Generate. Pilih gaya (<em>Karaoke Glow</em>, dll.), posisi, warna aktif/nonaktif, serta edit waktu &amp; teks baris lirik secara manual.</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-tag">Tab 7 · Murotal <span class="badge badge-new">Baru</span></span>
+            <h4>Murotal Studio (Al-Qur'an)</h4>
+            <p>Mode khusus pembuatan video Murotal Al-Qur'an lengkap dengan teks Arab, terjemahan multi-bahasa resmi, penyelarasan otomatis, garis pembatas ornamen, 18 efek audio gema masjid, dan logo khusus. Lihat tutorial lengkap di Bagian 5.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: MUROTAL STUDIO -->
+      <section id="sec-murotal" class="doc-section">
+        <div class="section-head">
+          <div class="section-title-wrap">
+            <div class="sec-icon emerald">📖</div>
+            <div>
+              <h2>5. Tutorial Murotal Studio (Video Al-Qur'an, Terjemah &amp; Efek Masjid)</h2>
+              <div class="section-desc">Workspace &rarr; Tab Murotal (Panel Kanan) · Mendukung 114 Surah &amp; ratusan terjemahan resmi</div>
+            </div>
+          </div>
+          <span class="badge badge-new">Fitur Unggulan v4.0</span>
+        </div>
+
+        <div class="callout callout-amber">
+          <span class="callout-icon">🔒</span>
+          <div>
+            <strong>Cara Kerja Sakelar Master Mode Murotal:</strong> Saat tombol <strong>Aktifkan Murotal: ON</strong> dinyalakan, seluruh kontrol visual video biasa (<em>Spektrum, Timestamp, Teks Video, Logo biasa, Efek &amp; Loop, Auto Lirik</em>) otomatis dinonaktifkan agar tampilan bersih dan fokus ke layout Murotal. Klik <strong>OFF</strong> kapan saja untuk kembali ke mode looping musik biasa.
+          </div>
+        </div>
+
+        <div class="step-list">
+          <div class="step-item">
+            <div class="step-num">1</div>
+            <div>
+              <strong>Masukkan Bahan Latar &amp; Audio Murotal:</strong> Di panel kiri Workspace, masukkan video/gambar latar (alam, masjid, pemandangan) pada <em>Media Input</em> dan masukkan file audio bacaan Qari pada <em>Audio &amp; Sound FX</em>. Aplikasi otomatis mencoba mendeteksi nama Surah dari nama file audio Anda.
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">2</div>
+            <div>
+              <strong>Aktifkan Murotal &amp; Pilih Surah / Terjemah:</strong> Buka tab <strong>Murotal</strong> di panel kanan, klik <strong>Aktifkan Murotal: ON</strong>.
+              <ul>
+                <li>Klik tombol <strong>Qur'an</strong> untuk memilih <strong>Surah (1–114)</strong>, rentang <strong>Ayat Awal – Akhir</strong>, dan opsi tampilkan <strong>Basmalah</strong>.</li>
+                <li>Klik tombol <strong>Terjemah</strong> untuk memilih bahasa terjemahan resmi non-AI (seperti <em>Indonesian — Kemenag RI</em>, <em>Quraish Shihab</em>, <em>English — Sahih International</em>, Melayu, dan puluhan bahasa dunia lainnya).</li>
+              </ul>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">3</div>
+            <div>
+              <strong>Sinkronkan Subtitle dengan Audio (Aligner / Manual):</strong>
+              <ul>
+                <li>Jika ingin sinkronisasi otomatis dengan Whisper AI: klik <strong>Pengaturan</strong> di bar Murotal, masukkan <strong>Token Hugging Face</strong> gratis (<code class="inline">hf_...</code>), lalu simpan.</li>
+                <li>Klik <strong>Sinkronkan</strong> agar waktu tampil tiap ayat otomatis mengikuti suara Qari (mendukung opsi tampilan <strong>WBW / Word-by-Word</strong>).</li>
+                <li>Gunakan tombol <strong>Manual</strong> (atau klik langsung kartu ayat di daftar cue) untuk mengedit teks Arab/terjemahan, menggeser waktu mulai/selesai, membelah ayat (<em>Split</em>), menambah cue baru, atau <em>Undo</em>.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">4</div>
+            <div>
+              <strong>Desain Tampilan Arab, Garis, Terjemah, Peredupan &amp; Logo:</strong>
+              <ul>
+                <li>Atur <strong>Rasio</strong> (<code class="inline">16:9</code>, <code class="inline">9:16</code>, <code class="inline">1:1</code>, <code class="inline">4:5</code>), <strong>Animasi</strong> (<em>Fade, Slide Up, Zoom Soft, Tanpa Animasi</em>), dan slider <strong>Redupkan Latar (Video Dim)</strong> agar tulisan Arab lebih kontras dan nyaman dibaca.</li>
+                <li>Pada kotak <strong>ARAB</strong>, <strong>TERJEMAH</strong>, dan <strong>GARIS</strong>, pilih font (<em>Amiri, Scheherazade New, Noto Naskh Arabic, Plus Jakarta Sans</em>, dll.), warna, ukuran (%), dan posisi vertikal (%). Klik tombol <strong>Gaya</strong> untuk memilih desain garis pemisah ornamen.</li>
+                <li>Klik tombol <strong>Logo</strong> di bar Murotal untuk memasang watermark channel khusus video Murotal.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">5</div>
+            <div>
+              <strong>Aktifkan Seamless Loop &amp; Efek Audio Murotal (18 Preset):</strong>
+              <ul>
+                <li>Aktifkan <strong>Fitur Seamless (Mode Murotal)</strong> (<em>Video Seamless Crossfade</em> + <em>Audio Zero-Click</em>) agar video latar yang diulang-ulang tersambung mulus tanpa patah.</li>
+                <li>Klik <strong>Efek Audio</strong> untuk memilih dari <strong>18 Preset Suara Murotal</strong> dalam 4 kategori: <em>Gema Masjid &amp; Kubah</em> (Masjid Nabawi, Masjidil Haram, Masjid Agung, Mushola Hangat, Kubah Dalam), <em>Merdu &amp; Syahdu</em> (Qari Merdu, Tahajud Syahdu, Kilau Syahdu, Beludru Hangat, Subuh Damai), <em>Jernih &amp; Studio</em> (Jernih Kristal, Studio Qari Pro, Radio Dakwah, Anti-Mendem), dan <em>Gema Luas &amp; 3D</em> (Gua Hira, Lembah Gema, 3D Spatial Wide). Anda juga bisa menyempurnakan slider <em>Reverb, Clarity, Warmth,</em> dan <em>Stereo Width</em> lalu mendengarkannya langsung di Preview.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">6</div>
+            <div>
+              <strong>Pilih Mode Render Subtitle (`Hardsub` vs `Softsub`):</strong>
+              <ul>
+                <li><strong>Hardsub (Nempel Permanen — Direkomendasikan untuk Tampilan Estetik):</strong> Teks Arab kaligrafi, garis ornamen, dan terjemahan dibakar langsung ke video. Untuk background video bergerak diproses cepat via <strong>ASS Turbo (<code class="inline">libass</code>) + Multi-Worker Paralel</strong>; sedangkan untuk background gambar statis otomatis memakai <strong>Tile Copy (<code class="inline">-c:v copy</code>)</strong> yang jauh lebih cepat.</li>
+                <li><strong>Softsub (Copy — Super Cepat):</strong> Video+audio diproses memakai <strong>Hybrid Stream Copy (<code class="inline">-c:v copy</code>)</strong>, subtitle ditanam sebagai track CC di dalam file video <strong>sekaligus diekspor otomatis menjadi file <code class="inline">.srt</code></strong> di samping file output.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 6: MASTERING -->
+      <section id="sec-mastering" class="doc-section">
+        <div class="section-head">
+          <div class="section-title-wrap">
+            <div class="sec-icon cyan">🎚️</div>
+            <div>
+              <h2>6. Menu Mastering (16 Preset 10-Band EQ &amp; Timeline Multi-Track)</h2>
+              <div class="section-desc">Menyempurnakan karakter suara musik, memotong klip, &amp; mengatur posisi Sound FX</div>
+            </div>
+          </div>
+        </div>
+        <ul>
+          <li><strong>Sakelar Mastering:</strong> Aktifkan agar seluruh pengaturan EQ, Stereo Width, Pan, Gain, dan Limiter ikut diterapkan saat preview maupun render.</li>
+          <li><strong>10-Band Graphic Equalizer (<code class="inline">31 Hz</code> – <code class="inline">16 kHz</code>):</strong> Pilih dari <strong>16 Preset Siap Pakai</strong> (<em>Flat, Warm Lofi, Bass Punch, Vocal Clear, Studio Master, Deep Sleep / Relax, Acoustic &amp; Alam, Cinema Score, Pop Modern, Jazz &amp; Cafe, Electronic / EDM, Rock / Live Band, Classical Hall, Podcast / Voiceover, Crystal Treble, Night Listening</em>) atau atur slider manual.</li>
+          <li><strong>Kontrol Ruang &amp; Dinamika:</strong> Atur <strong>Stereo Width</strong>, <strong>Stereo Pan (L/R)</strong>, <strong>Master Gain (dB)</strong>, dan <strong>Limiter</strong> agar audio keras tidak pecah/clipping.</li>
+          <li><strong>Timeline Multi-Track (Music + Track A2 Sound FX):</strong> Potong (<em>Split/Trim</em>) awal-akhir lagu, atur <em>Fade In / Fade Out</em>, <em>Speed</em>, geser posisi waktu mulai klip, salin/tempel/duplikat klip, export hasil ke <strong>List Download</strong>, atau klik <strong>Kirim ke Buat Lagu (Cover)</strong>.</li>
+        </ul>
+      </section>
+
+      <!-- SECTION 7: MERGER AUDIO -->
+      <section id="sec-merger" class="doc-section">
+        <div class="section-head">
+          <div class="section-title-wrap">
+            <div class="sec-icon cyan">🔗</div>
+            <div>
+              <h2>7. Menu Merger Audio (Penggabung Multi-Track)</h2>
+              <div class="section-desc">Menggabungkan banyak file musik menjadi satu file audio master</div>
+            </div>
+          </div>
+        </div>
+        <ol>
+          <li>Tambahkan file audio dari komputer atau klik <strong>Impor dari Workspace</strong> untuk mengambil playlist yang sudah ada.</li>
+          <li>Atur urutan lagu menggunakan tombol panah atas/bawah dan sesuaikan volume per track.</li>
+          <li>Pilih mode transisi: <strong>Gapless</strong> (sambung langsung), <strong>Crossfade</strong> (tumpuk halus + atur detik overlap), atau <strong>Gap</strong> (jeda hening antar lagu).</li>
+          <li>Centang <strong>Normalisasi Volume</strong> bila ingin tingkat kenyaringan antar lagu seragam.</li>
+          <li>Pilih format (<code class="inline">MP3</code>, <code class="inline">M4A</code>, <code class="inline">WAV</code>, <code class="inline">FLAC</code>), bitrate (<code class="inline">320k/256k/192k</code>), tentukan folder simpan, lalu klik <strong>Gabungkan Audio</strong>.</li>
+          <li>Hasil penggabungan dapat langsung dikirim ke <strong>Workspace</strong> dengan satu klik.</li>
+        </ol>
+      </section>
+
+      <!-- SECTION 8: SMART METADATA -->
+      <section id="sec-metadata" class="doc-section">
+        <div class="section-head">
+          <div class="section-title-wrap">
+            <div class="sec-icon violet">🗄️</div>
+            <div>
+              <h2>8. Menu Smart Metadata (Identitas Video &amp; Suntik Metadata Lagu)</h2>
+              <div class="section-desc">Menyuntikkan metadata unik kamera, GPS nyata, hak cipta DMCA/WIPO, dan kode ISRC</div>
+            </div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="sub-card">
+            <div class="sub-card-title">🎥 Antrean Metadata Otomatis (Video Render)</div>
+            <ol>
+              <li>Klik <strong>Generate Batch</strong> untuk membuat puluhan profil metadata otomatis sesuai tema (<em>Lofi, Ambient, Synthwave, Coffee, Nature, Cyber</em>), atau klik <strong>Tambah Manual</strong>.</li>
+              <li>Setiap profil memuat judul, artis, album, hak cipta, kode <strong>ISRC</strong> unik, profil <strong>Kamera &amp; Lensa</strong> (Sony FX3, Canon EOS R5 C, RED, DJI, dll.), dan <strong>Koordinat GPS Asli</strong>.</li>
+              <li>Pastikan toggle <strong>Suntik Metadata: ON</strong> aktif. Setiap render selesai, 1 profil teratas disuntikkan lalu ditandai <strong>Terpakai</strong> agar video berikutnya memakai identitas unik baru.</li>
+            </ol>
+          </div>
+          <div class="sub-card">
+            <div class="sub-card-title">🎼 Inspeksi &amp; Suntik Metadata Lagu</div>
+            <ol>
+              <li>Di bagian bawah menu Metadata, unggah file lagu (<code class="inline">.mp3/.m4a/.wav/.flac</code>) untuk memeriksa tag metadata aslinya.</li>
+              <li>Pilih salah satu profil Smart Metadata lalu klik <strong>Suntik Metadata ke Lagu</strong>.</li>
+              <li>Proses berjalan cepat tanpa menurunkan kualitas audio, lalu file siap disimpan/diunduh.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 9: RENDER ENGINE & LIVE YT -->
+      <section id="sec-render" class="doc-section">
+        <div class="section-head">
+          <div class="section-title-wrap">
+            <div class="sec-icon">⚡</div>
+            <div>
+              <h2>9. Menu Render (Direct FFmpeg Engine, Profil Live YT &amp; Kalkulator Disk)</h2>
+              <div class="section-desc">Mengatur durasi loop, Stream Copy vs Re-Encode, syarat Live Streaming YouTube, &amp; Mode Murotal</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-list">
+          <div class="step-item">
+            <div class="step-num">5a</div>
+            <div>
+              <strong>Durasi Looping Video:</strong> Pilih <em>Sesuai Durasi Audio</em> atau <em>Kustom Waktu (Loop)</em> lalu isi target <strong>Jam : Menit : Detik</strong> (misal 1 Jam, 3 Jam, atau 10 Jam).
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">5b</div>
+            <div>
+              <strong>Lokasi Simpan, Format &amp; Resolusi:</strong> Klik <strong>Pilih Lokasi Simpan</strong> ke drive yang lega. Pilih container (<code class="inline">MP4</code> direkomendasikan, atau MKV/WebM/MOV) dan resolusi (<strong>1080p</strong>, <strong>4K</strong>, <strong>720p</strong>, <strong>Vertical Shorts 9:16</strong>, atau <strong>Square 1:1</strong>).
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">5c</div>
+            <div>
+              <strong>Metode Engine, Profil Cepat Target (`Live YT` vs `Video Reguler`) &amp; Standar Piksel:</strong>
+              <ul>
+                <li><strong>Stream Copy Ultra-Cepat (<code class="inline">-c:v copy</code>):</strong> Berjalan puluhan kali lebih cepat tanpa re-encode ulang piksel (aktif otomatis bila tidak ada overlay berat atau pada mode Murotal Softsub / Gambar Statis).</li>
+                <li><strong>Re-Encode + Filter Visual / GPU:</strong> Aktif otomatis jika memakai spektrum, partikel, filter warna, teks, atau Murotal Hardsub (otomatis memakai <strong>ASS Turbo + Multi-Worker Paralel</strong> &amp; akselerasi GPU bila tersedia).</li>
+                <li><strong>Profil Cepat Target — Klik <code class="inline">Live YT</code>:</strong> Jika video akan diputar ulang untuk <strong>Live Streaming YouTube</strong>, klik tombol <strong>Live YT</strong> agar semua syarat teknis YouTube langsung terkunci otomatis: <em>MP4 H.264 High Profile &middot; CBR &middot; Preset Veryfast &middot; yuv420p 8-bit BT.709 &middot; GOP 2 detik &middot; CFR &middot; 2 B-Frames &middot; Audio AAC 44.1 kHz</em>. Klik <strong>Video Reguler</strong> untuk kembali ke mode hemat ukuran &amp; cepat.</li>
+                <li><strong>Format Piksel Anti-yuvj420p / Anti-HDR:</strong> Biarkan di <code class="inline">yuv420p (8-bit SDR · TV Range BT.709)</code> agar video sumber dari kamera/HP atau gambar JPEG tidak ditolak atau tampak pudar di YouTube.</li>
+                <li><strong>Mode Subtitle Murotal:</strong> Saat Mode Murotal aktif, tersedia pilihan cepat <strong>Hardsub (Nempel HD)</strong> atau <strong>Softsub (Stream Copy)</strong>. Setelah render selesai, jika subtitle aktif tersedia tombol untuk mengunduh/menyimpan file pendamping <code class="inline">.srt</code>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Size Estimator -->
+        <div class="estimator-box">
+          <div class="sub-card-title">
+            <span>🧮 Kalkulator Estimasi Kebutuhan Ruang Disk Sebelum Render</span>
+            <span class="badge badge-rec">Interaktif</span>
+          </div>
+          <p style="margin-bottom:0">Gunakan kalkulator ini agar tidak kehabisan ruang harddisk saat merender video berdurasi panjang.</p>
+          <div class="estimator-controls">
+            <div>
+              <label for="estHours">Target Durasi Video (Jam)</label>
+              <input id="estHours" type="number" min="0.5" max="24" step="0.5" value="3" />
+            </div>
+            <div>
+              <label for="estBitrate">Video Bitrate / Max Cap</label>
+              <select id="estBitrate">
+                <option value="4">4 Mbps (Hemat / Live YT 720p)</option>
+                <option value="6">6 Mbps (1080p30 Rekomendasi Live YT)</option>
+                <option value="8" selected>8 Mbps (Standar YouTube 1080p)</option>
+                <option value="12">12 Mbps (1080p60 / High Quality Cap)</option>
+                <option value="25">25 Mbps (Crisp 4K Cap)</option>
+              </select>
+            </div>
+            <div>
+              <label for="estAudio">Audio Quality</label>
+              <select id="estAudio">
+                <option value="0.128">128 kbps (Live YT)</option>
+                <option value="0.192">192 kbps</option>
+                <option value="0.256">256 kbps</option>
+                <option value="0.320" selected>320 kbps (Studio)</option>
+              </select>
+            </div>
+          </div>
+          <div class="estimator-result">
+            <div>
+              <div style="font-size:0.75rem; color:var(--text-muted); font-weight:600;">Perkiraan Ukuran Maksimal File Output:</div>
+              <div id="estOutputSize" style="font-size:1.35rem; font-weight:800; color:var(--accent); font-family:ui-monospace,Consolas,monospace;">~11.2 GB</div>
+            </div>
+            <div id="estDiskAdvice" style="font-size:0.8rem; color:var(--text-main); font-weight:600;">
+              Sediakan minimal ~16 GB ruang kosong di drive tujuan (+ file sementara).
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 10: RISET YT & SUNO DL -->
+      <section id="sec-riset" class="doc-section">
+        <div class="section-head">
+          <div class="section-title-wrap">
+            <div class="sec-icon emerald">📈</div>
+            <div>
+              <h2>10. Menu Riset YT &amp; Suno DL (Suno Downloader)</h2>
+              <div class="section-desc">Riset ide konten viral realtime (Zero-Key &amp; API v3) serta pengunduh musik Suno</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="sub-card">
+            <div class="sub-card-title">🔍 Tab Riset YT</div>
+            <ol>
+              <li>Pilih sub-tab: <strong>Trending (Max 50 Video)</strong>, <strong>Live Terbaru</strong>, <strong>Niche Finder</strong>, <strong>Tersimpan</strong>, atau <strong>List Download</strong>.</li>
+              <li><strong>Kata Kunci Pintar (Sempurnakan Otomatis &amp; Auto-Translate):</strong> Kata kunci singkat otomatis disempurnakan, dan jika memilih negara luar Indonesia (<em>US, JP, Global</em>), kata kunci Indonesia otomatis diterjemahkan ke Bahasa Inggris (ID &rarr; EN).</li>
+              <li>Atur filter: <strong>Lokasi/Negara</strong>, <strong>Kategori</strong> (25 kategori), <strong>Durasi</strong>, <strong>Waktu Upload</strong>, <strong>Urutan</strong>, dan <strong>Filter Subscriber</strong> (<em>Relevan, Terbanyak, atau Tersedikit</em> untuk mencari topik viral dari channel kecil).</li>
+              <li>Pada kartu video, klik <strong>Analis AI</strong>, <strong>Transkip</strong>, <strong>Simpan</strong>, <strong>Download (<code class="inline">MP4/MP3/M4A</code>)</strong>, atau <strong>Overstem</strong> (kirim lagu langsung ke menu Overstem).</li>
+            </ol>
+          </div>
+
+          <div class="sub-card">
+            <div class="sub-card-title">💿 Tab Suno DL</div>
+            <ol>
+              <li>Salin tautan lagu dari Suno (<code class="inline">https://suno.com/song/...</code>), lalu tempel di kolom input pada tab <strong>Suno DL</strong>.</li>
+              <li>Klik <strong>Ambil Info Lagu</strong> untuk melihat judul, pembuat, style prompt, lirik, dan memutar preview lagu.</li>
+              <li>Unduh sebagai <strong>Musik (<code class="inline">MP3</code>/<code class="inline">WAV</code>)</strong>, <strong>Video (<code class="inline">MP4</code>)</strong>, atau <strong>Lirik (<code class="inline">TXT</code>)</strong> ke folder pilihan.</li>
+              <li>Klik <strong>Kirim ke Workspace</strong> untuk langsung menjadikannya audio proyek looping Anda.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 11: LIST DOWNLOAD & CUT AUDIO -->
+      <section id="sec-downloads" class="doc-section">
+        <div class="section-head">
+          <div class="section-title-wrap">
+            <div class="sec-icon cyan">✂️</div>
+            <div>
+              <h2>11. Menu List Download &amp; Cut Audio Panjang</h2>
+              <div class="section-desc">Pusat riwayat unduhan terpadu dan pemotong audio kompilasi otomatis</div>
+            </div>
+          </div>
+        </div>
+
+        <p>Seluruh hasil unduhan dari <strong>Suno DL</strong>, <strong>Riset YT</strong>, dan hasil potongan <strong>Cut Audio</strong> tersimpan rapi di tab <strong>List Download</strong>. Anda dapat memutar file, membuka foldernya di Explorer, atau langsung mengirim ke Workspace maupun Buat Lagu.</p>
+
+        <h3>Cara Memotong Audio Panjang Menjadi Banyak Track:</h3>
+        <ol>
+          <li>Pilih file audio berdurasi panjang (misal hasil download kompilasi 1–3 jam) lalu buka fitur <strong>Cut Audio</strong>.</li>
+          <li>Pilih salah satu dari 3 metode pemotongan:
+            <ul>
+              <li><strong>Berdasarkan Timestamp:</strong> Tempel daftar waktu &amp; judul lagu (atau ambil timestamp otomatis dari deskripsi YouTube).</li>
+              <li><strong>Deteksi Hening (Silence Detection):</strong> FFmpeg otomatis mendeteksi jeda antar lagu untuk memotongnya.</li>
+              <li><strong>Durasi Tetap:</strong> Membagi file audio rata per sekian menit/detik.</li>
+            </ul>
+          </li>
+          <li>Klik mulai potong. Semua track hasil potongan otomatis masuk ke daftar dan bisa dikirim ke <strong>Workspace</strong> sebagai playlist terpisah.</li>
+        </ol>
+      </section>
+
+      <!-- SECTION 12: OVERSTEM -->
+      <section id="sec-overstem" class="doc-section">
+        <div class="section-head">
+          <div class="section-title-wrap">
+            <div class="sec-icon violet">🎛️</div>
+            <div>
+              <h2>12. Menu Overstem (Audio Siap Suno, Studio Lirik &amp; Master Stems)</h2>
+              <div class="section-desc">Memisahkan vokal/musik, memproses audio anti-fingerprint, dan mengekstrak lirik lagu</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="sub-card">
+            <div class="sub-card-title">🎙️ Sub-Tab Audio Studio (Proses Audio Siap Suno)</div>
+            <ol>
+              <li>Masukkan lagu lewat <strong>Upload File Audio</strong>, <strong>Tempel Link YouTube</strong>, atau tombol <strong>Overstem</strong> dari hasil Riset YT.</li>
+              <li>Pilih <strong>Preset Anti-Fingerprint</strong> (rekomendasi utama: <strong><code class="inline">Suno Rekomendasi All</code></strong> — Musik 10%, Vokal 100%, +1.5st, 1.065x, Extreme Cloak, Split-Phase G1 Pro, Intro Trim 6 detik; atau pilih preset lain seperti <em>ST12 &amp; Lagu Sulit</em>, <em>ST12 Vocal Doubler</em>, dll.).</li>
+              <li>Sesuaikan slider manual jika perlu, lalu klik <strong>Proses Audio Siap Suno</strong>.</li>
+              <li>Dengarkan preview, unduh hasilnya, atau klik <strong>Kirim ke Buat Lagu (Cover)</strong> untuk langsung di-remix di menu Buat Lagu.</li>
+            </ol>
+          </div>
+          <div class="sub-card">
+            <div class="sub-card-title">📝 Studio Lirik &amp; Master Stems (4 Jalur)</div>
+            <ul>
+              <li><strong>Studio Lirik:</strong> Klik <strong>Ekstrak Lirik Otomatis</strong> (memakai Gemini API Key) atau tempel lirik asli. Gunakan tombol pemrosesan untuk menghasilkan <em>Lirik Anti-Deteksi</em> / <em>Silabifikasi</em>, salin 1-klik, atau klik <strong>Hapus Lirik</strong> untuk mereset kedua kolom.</li>
+              <li><strong>Master Stems:</strong> Memisahkan audio menjadi 4 jalur terpisah (<strong>Vokal, Drum, Bass, dan Instrumen Lain</strong>) yang masing-masing bisa diunduh atau dikirim ke Workspace/Mastering.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 13: BUAT LAGU (AI SONG MAKER) -->
+      <section id="sec-songmaker" class="doc-section">
+        <div class="section-head">
+          <div class="section-title-wrap">
+            <div class="sec-icon rose">🎵</div>
+            <div>
+              <h2>13. Menu Buat Lagu — AI Song Maker (Suno Engine V6 s/d V3.5)</h2>
+              <div class="section-desc">Menciptakan lagu orisinal atau cover/remix audio referensi menggunakan Kie.ai</div>
+            </div>
+          </div>
+        </div>
+
+        <ol>
+          <li>Pastikan <strong>Kie.ai API Key</strong> sudah tersimpan di <em>Pengaturan</em> (atau klik tombol <strong>Tambah API Key</strong> di panel Buat Lagu).</li>
+          <li>Pilih mode kerja: <strong>Buat Lagu Baru (Generate)</strong> untuk lagu orisinal, atau <strong>Cover / Remix Audio</strong> untuk mengaransemen ulang audio dari komputer / Overstem / Mastering.</li>
+          <li>Pilih <strong>Model Engine</strong>: <code class="inline">Suno V6</code>, <code class="inline">V6 Wild</code>, <code class="inline">V6 Mini</code>, <code class="inline">V5.5</code>, <code class="inline">V5</code>, <code class="inline">V4.5+</code>, <code class="inline">V4.5</code>, <code class="inline">V4</code>, atau <code class="inline">V3.5</code>.</li>
+          <li>Isi <strong>Judul</strong>, pilih <strong>Genre &amp; Gaya Musik</strong> (5 kelompok genre lengkap: Pop Indonesia, Dangdut Koplo, Sholawat, Lo-Fi, Jazz, Rock, Akustik, Cinematic, dll.), dan pilih <strong>Instrumental</strong> atau <strong>Vokal (Pria/Wanita)</strong>.</li>
+          <li>Tulis lirik atau klik <strong>Generator Lirik AI</strong>, lalu gunakan tombol <strong>Silabifikasi</strong> bila ingin memecah suku kata agar pelafalan vokal AI lebih halus.</li>
+          <li>Klik <strong>Generate Lagu Sekarang</strong> (menghasilkan 2 variasi lagu). Pada hasilnya Anda bisa memutar audio, melakukan <strong>Remaster 1-Klik</strong> (5 preset), mengatur <strong>Kecepatan &amp; Pitch</strong>, mengunduh, atau mengirim ke <strong>Workspace / Mastering</strong>.</li>
+        </ol>
+      </section>
+
+      <!-- SECTION 14: UPLOAD YOUTUBE & WORKFLOW -->
+      <section id="sec-youtube" class="doc-section">
+        <div class="section-head">
+          <div class="section-title-wrap">
+            <div class="sec-icon rose">▶️</div>
+            <div>
+              <h2>14. Upload YouTube, Thumbnail AI &amp; Contoh Alur Kerja Kreator</h2>
+              <div class="section-desc">Akses lewat tombol merah Upload YT di pojok kanan atas TopBar</div>
+            </div>
+          </div>
+          <span class="badge badge-req">OAuth 2.0</span>
+        </div>
+
+        <ol>
+          <li><strong>Hubungkan Kredensial OAuth 2.0:</strong> Pilih tab <strong>Upload File JSON</strong> (<code class="inline">client_secret.json / youtube.json</code>) <strong>atau</strong> tab <strong>Input Client ID &amp; Secret</strong>. (Klik <strong>Cara Menghubungkannya</strong> di jendela tersebut untuk panduan langkah di Google Cloud Console).</li>
+          <li><strong>Generate Metadata AI:</strong> Klik tombol generate AI untuk membuat pilihan judul SEO, deskripsi lengkap berisi <strong>Chapters Timestamp otomatis</strong> dari playlist Workspace, dan tags relevan.</li>
+          <li><strong>AI Thumbnail Builder (1280&times;720):</strong> Sesuaikan teks hook, sub-judul, badge, dan palet warna gradien lalu klik <strong>Download Thumbnail</strong>.</li>
+        </ol>
+
+        <h3>Contoh Alur Kerja Praktis (Dari Nol hingga Siap Tayang)</h3>
+        <div class="sub-card" style="margin-bottom:12px;">
+          <div class="sub-card-title">Alur A — Produksi Video Murotal Al-Qur'an Profesional</div>
+          <div class="workflow-row">
+            <div class="wf-node">1. Workspace Kiri<small>Video Latar + Audio Qari</small></div>
+            <span class="wf-arrow">&rarr;</span>
+            <div class="wf-node">2. Tab Murotal ON<small>Pilih Surah &amp; Terjemah</small></div>
+            <span class="wf-arrow">&rarr;</span>
+            <div class="wf-node">3. Sinkronkan &amp; Gaya<small>Aligner + Font + Garis</small></div>
+            <span class="wf-arrow">&rarr;</span>
+            <div class="wf-node">4. Audio &amp; Seamless<small>Preset Masjid + Zero-Click</small></div>
+            <span class="wf-arrow">&rarr;</span>
+            <div class="wf-node">5. Render<small>Hardsub ASS / Softsub .srt</small></div>
+          </div>
+        </div>
+
+        <div class="sub-card">
+          <div class="sub-card-title">Alur B — Cover Lagu AI &amp; Kompilasi Musik YouTube</div>
+          <div class="workflow-row">
+            <div class="wf-node">1. Riset YT<small>Cari lagu / filter Subscriber</small></div>
+            <span class="wf-arrow">&rarr;</span>
+            <div class="wf-node">2. Overstem<small>Suno Rekomendasi All + Lirik</small></div>
+            <span class="wf-arrow">&rarr;</span>
+            <div class="wf-node">3. Buat Lagu<small>Cover Mode Suno V6</small></div>
+            <span class="wf-arrow">&rarr;</span>
+            <div class="wf-node">4. Mastering / Merger<small>16 Preset EQ / Crossfade</small></div>
+            <span class="wf-arrow">&rarr;</span>
+            <div class="wf-node">5. Render &amp; Upload YT<small>MP4 / Live YT + Thumbnail</small></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 15: TIPS & TROUBLESHOOTING -->
+      <section id="sec-tips" class="doc-section">
+        <div class="section-head">
+          <div class="section-title-wrap">
+            <div class="sec-icon emerald">🛠️</div>
+            <div>
+              <h2>15. Tips Penting &amp; Solusi Masalah Umum</h2>
+              <div class="section-desc">Menjaga performa stabil, mencegah gagal render, &amp; memaksimalkan kecepatan</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="callout callout-rose" style="margin:0;">
+            <span class="callout-icon">⚠️</span>
+            <div>
+              <strong>Error: "No space left on device" (Kode -28)</strong><br>
+              Ruang disk di drive tujuan (biasanya <code class="inline">C:</code>) habis saat render atau file temp menumpuk. <strong>Solusi:</strong> Simpan output ke drive yang lega (<code class="inline">D:\</code> / <code class="inline">E:\</code>), bersihkan sampah temp lewat <strong>Pengaturan &rarr; Bersihkan Sampah Temp Sekarang</strong>, dan gunakan mode <strong>Visually Lossless</strong> atau bitrate <code class="inline">6M–8M</code> untuk 1080p.
+            </div>
+          </div>
+
+          <div class="callout callout-amber" style="margin:0;">
+            <span class="callout-icon">⚡</span>
+            <div>
+              <strong>Tips Render Murotal &amp; Looping Paling Cepat</strong><br>
+              &bull; Untuk <strong>Murotal Hardsub</strong> dengan tampilan kaligrafi permanen, gunakan background <strong>Gambar Statis</strong> (otomatis memakai Tile Copy <code class="inline">-c:v copy</code>) atau video pendek dengan GPU/Multi-Worker ASS Turbo.<br>
+              &bull; Untuk kecepatan ekstrem tanpa encode piksel, gunakan mode <strong>Softsub (Copy)</strong> (menghasilkan file <code class="inline">.srt</code> otomatis) atau nonaktifkan overlay di Workspace biasa agar <strong>Stream Copy (<code class="inline">-c:v copy</code>)</strong> berjalan penuh.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        Loopizz Pro v4.0 — Panduan &amp; Tutorial Resmi Pengguna · Dokumen HTML Mandiri (Bisa Dibuka Offline &amp; Dicetak ke PDF)
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      // 1. Theme Toggle
+      const html = document.documentElement;
+      const themeBtn = document.getElementById('themeToggleBtn');
+      const themeIcon = document.getElementById('themeIcon');
+      const themeLabel = document.getElementById('themeLabel');
+
+      themeBtn.addEventListener('click', () => {
+        const current = html.getAttribute('data-theme') || 'dark';
+        const next = current === 'dark' ? 'light' : 'dark';
+        html.setAttribute('data-theme', next);
+        themeIcon.textContent = next === 'dark' ? '☀️' : '🌙';
+        themeLabel.textContent = next === 'dark' ? 'Mode Terang' : 'Mode Gelap';
+      });
+
+      // 2. Copy Buttons
+      document.querySelectorAll('.copy-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const text = btn.getAttribute('data-copy') || '';
+          try {
+            await navigator.clipboard.writeText(text);
+          } catch {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+          }
+          const orig = btn.textContent;
+          btn.textContent = 'Tersalin!';
+          setTimeout(() => {
+            btn.textContent = orig;
+          }, 1800);
+        });
+      });
+
+      // 3. API Key Filter
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const apiRows = document.querySelectorAll('#apiTable tbody tr');
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const filter = btn.getAttribute('data-api-filter');
+          apiRows.forEach((row) => {
+            const type = row.getAttribute('data-api-type');
+            if (filter === 'all' || type === filter) {
+              row.style.display = '';
+            } else {
+              row.style.display = 'none';
+            }
+          });
+        });
+      });
+
+      // 4. Live Search Filter
+      const searchInput = document.getElementById('searchInput');
+      const sections = document.querySelectorAll('.doc-section');
+      searchInput.addEventListener('input', () => {
+        const q = searchInput.value.trim().toLowerCase();
+        sections.forEach((sec) => {
+          if (!q) {
+            sec.classList.remove('hidden-by-search');
+            return;
+          }
+          const match = sec.textContent.toLowerCase().includes(q);
+          sec.classList.toggle('hidden-by-search', !match);
+        });
+      });
+
+      // 5. Active Sidebar Highlight on Scroll
+      const navLinks = document.querySelectorAll('.nav-link');
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = entry.target.getAttribute('id');
+              navLinks.forEach((link) => {
+                link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+              });
+            }
+          });
+        },
+        { rootMargin: '-20% 0px -65% 0px' }
+      );
+      sections.forEach((sec) => observer.observe(sec));
+
+      // 6. Bitrate / Disk Space Estimator
+      const estHours = document.getElementById('estHours');
+      const estBitrate = document.getElementById('estBitrate');
+      const estAudio = document.getElementById('estAudio');
+      const estOutputSize = document.getElementById('estOutputSize');
+      const estDiskAdvice = document.getElementById('estDiskAdvice');
+
+      function updateEstimate() {
+        const hrs = Math.max(0.25, parseFloat(estHours.value) || 1);
+        const vMbps = parseFloat(estBitrate.value) || 8;
+        const aMbps = parseFloat(estAudio.value) || 0.32;
+        const totalSec = hrs * 3600;
+        const sizeGB = ((vMbps + aMbps) * totalSec) / 8 / 1024;
+        const recommendedFreeGB = Math.ceil(sizeGB * 1.25 + 2);
+        estOutputSize.textContent = '~' + sizeGB.toFixed(1) + ' GB';
+        estDiskAdvice.textContent =
+          'Sediakan minimal ~' + recommendedFreeGB + ' GB ruang kosong di drive tujuan (+ file sementara).';
+      }
+
+      estHours.addEventListener('input', updateEstimate);
+      estBitrate.addEventListener('change', updateEstimate);
+      estAudio.addEventListener('change', updateEstimate);
+      updateEstimate();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deskripsi &amp; Fitur Lengkap — Loopizz Pro v3.0</title>
+  <style>
+    :root {
+      --ink: #0f172a;
+      --ink-muted: #475569;
+      --ink-light: #64748b;
+      --border: #e2e8f0;
+      --surface: #f8fafc;
+      --white: #ffffff;
+      --navy: #0b1220;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --emerald: #059669;
+      --emerald-soft: #d1fae5;
+      --sky: #0284c7;
+      --sky-soft: #e0f2fe;
+      --violet: #7c3aed;
+      --violet-soft: #ede9fe;
+      --rose: #e11d48;
+      --rose-soft: #ffe4e6;
+    }
+
+    * { box-sizing: border-box; }
+
+    @page {
+      size: A4;
+      margin: 15mm 14mm 17mm 14mm;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Inter, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: #eef2f6;
+      font-size: 10.2pt;
+      line-height: 1.56;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #23324d;
+      font-size: 13px;
+    }
+    .toolbar-btn {
+      background: #10b981;
+      color: #0b1220;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .toolbar-btn:hover { background: #34d399; }
+
+    .page-wrap {
+      max-width: 920px;
+      margin: 24px auto 48px;
+      background: var(--white);
+      border-radius: 14px;
+      box-shadow: 0 12px 36px rgba(15, 23, 42, 0.08);
+      overflow: hidden;
+    }
+
+    /* Hero Cover */
+    .hero {
+      background: linear-gradient(135deg, #0b1220 0%, #111c33 55%, #1e293b 100%);
+      color: #ffffff;
+      padding: 36px 38px 32px;
+      border-bottom: 4px solid #10b981;
+    }
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-name {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .brand-ver {
+      margin-left: 8px;
+      padding: 2px 8px;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(16, 185, 129, 0.5);
+      color: #6ee7b7;
+      border-radius: 5px;
+      font-size: 11px;
+      font-family: Consolas, monospace;
+      vertical-align: middle;
+    }
+    .doc-badge {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #fcd34d;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      padding: 5px 11px;
+      border-radius: 6px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 27px;
+      line-height: 1.22;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .hero-sub {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 13.5px;
+      max-width: 740px;
+    }
+    .hero-stats {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .stat-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .stat-num {
+      font-size: 18px;
+      font-weight: 800;
+      color: #34d399;
+      line-height: 1.1;
+    }
+    .stat-lbl {
+      font-size: 10.5px;
+      color: #cbd5e1;
+      margin-top: 3px;
+    }
+
+    .content { padding: 28px 36px 36px; }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 2px solid var(--navy);
+      padding-bottom: 7px;
+      margin: 26px 0 14px;
+      break-after: avoid;
+    }
+    .section-head:first-child { margin-top: 0; }
+    .section-num {
+      background: var(--navy);
+      color: #6ee7b7;
+      font-family: Consolas, monospace;
+      font-weight: 800;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 5px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .desc-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--emerald);
+      border-radius: 0 10px 10px 0;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      break-inside: avoid;
+    }
+    .desc-box h3 {
+      margin: 0 0 6px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .desc-box p { margin: 0 0 8px; color: #334155; }
+    .desc-box p:last-child { margin-bottom: 0; }
+
+    .value-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .value-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 14px;
+      background: #ffffff;
+      break-inside: avoid;
+    }
+    .value-card h4 {
+      margin: 0 0 5px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .value-card p {
+      margin: 0;
+      font-size: 9.4pt;
+      color: #475569;
+    }
+
+    /* Feature Grid */
+    .feat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 13px;
+    }
+    .feat-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      background: #ffffff;
+      break-inside: avoid;
+    }
+    .feat-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .feat-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 0;
+    }
+    .tag {
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+    .t-amber { background: var(--amber-soft); color: #92400e; }
+    .t-emerald { background: var(--emerald-soft); color: #065f46; }
+    .t-sky { background: var(--sky-soft); color: #075985; }
+    .t-violet { background: var(--violet-soft); color: #5b21b6; }
+    .t-rose { background: var(--rose-soft); color: #9f1239; }
+
+    .feat-card ul {
+      margin: 0;
+      padding-left: 17px;
+      font-size: 9.4pt;
+      color: #334155;
+    }
+    .feat-card li { margin-bottom: 4px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 14px;
+      font-size: 9.4pt;
+      break-inside: avoid;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f1f5f9;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 9pt;
+    }
+    tr:nth-child(even) td { background: #fafcff; }
+
+    .audience-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 11px;
+    }
+    .audience-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 12px 14px;
+      break-inside: avoid;
+    }
+    .audience-card strong {
+      display: block;
+      color: var(--navy);
+      font-size: 12px;
+      margin-bottom: 4px;
+    }
+    .audience-card p {
+      margin: 0;
+      font-size: 9.3pt;
+      color: #475569;
+    }
+
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .tier-card {
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--sky);
+      border-radius: 9px;
+      padding: 12px;
+      text-align: center;
+      background: #ffffff;
+      break-inside: avoid;
+    }
+    .tier-card.featured {
+      border-top-color: var(--amber);
+      background: #fffdf5;
+    }
+    .tier-name {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .tier-desc {
+      font-size: 9pt;
+      color: #475569;
+      margin-top: 4px;
+    }
+
+    code {
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 9pt;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      padding: 1px 4px;
+      border-radius: 4px;
+      color: #0f172a;
+    }
+
+    .footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 16px 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10.5px;
+      color: var(--ink-light);
+    }
+
+    @media print {
+      body { background: #ffffff; font-size: 9.5pt; }
+      .toolbar { display: none !important; }
+      .page-wrap {
+        max-width: 100%;
+        margin: 0;
+        border-radius: 0;
+        box-shadow: none;
+      }
+      .hero { padding: 24px 26px 22px; }
+      .content { padding: 18px 24px 20px; }
+      .footer { padding: 12px 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div style="font-weight:700;">Deskripsi &amp; Daftar Fitur Lengkap — Loopizz Pro v3.0</div>
+    <button class="toolbar-btn" onclick="window.print()">Cetak / Simpan sebagai PDF</button>
+  </div>
+
+  <div class="page-wrap">
+    <!-- HERO -->
+    <header class="hero">
+      <div class="hero-top">
+        <div class="brand">
+          <svg width="42" height="42" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="64" height="64" rx="14" fill="url(#lp_grad2)"/>
+            <path d="M22 17V44H43" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M36 20C43.18 20 49 25.82 49 33C49 36.1 47.9 38.94 46.08 41.17" stroke="#6EE7B7" stroke-width="4.5" stroke-linecap="round"/>
+            <polygon points="34,15 41,20 34,25" fill="#6EE7B7"/>
+            <defs>
+              <linearGradient id="lp_grad2" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#0284C7"/>
+                <stop offset="1" stop-color="#1D4ED8"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <div>
+            <span class="brand-name">Loopizz Pro</span>
+            <span class="brand-ver">v3.0</span>
+          </div>
+        </div>
+        <div class="doc-badge">Profil Produk &amp; Katalog Fitur</div>
+      </div>
+
+      <h1>Studio All-in-One Produksi Video Looping, Musik AI &amp; Riset YouTube</h1>
+      <p class="hero-sub">
+        Satu aplikasi desktop Windows lengkap yang menyatukan riset konten YouTube realtime, pemisahan stem &amp; audio anti-fingerprint siap Suno, pembuatan lagu AI Suno V6, mastering 10-band EQ, penggabung audio, studio video looping berdurasi panjang dengan FFmpeg ter-bundle, hingga upload YouTube &amp; AI Thumbnail Builder.
+      </p>
+
+      <div class="hero-stats">
+        <div class="stat-card">
+          <div class="stat-num">10+ Modul</div>
+          <div class="stat-lbl">Studio Terintegrasi dalam 1 Aplikasi</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">Suno V6</div>
+          <div class="stat-lbl">Engine Musik AI &amp; Cover Terbaru</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">Zero Setup</div>
+          <div class="stat-lbl">FFmpeg &amp; FFprobe Ter-bundle Otomatis</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">AES-256</div>
+          <div class="stat-lbl">Vault API Key &amp; Lisensi HWID Aman</div>
+        </div>
+      </div>
+    </header>
+
+    <main class="content">
+      <!-- SECTION 1: DESKRIPSI PRODUK -->
+      <section>
+        <div class="section-head">
+          <span class="section-num">01</span>
+          <h2>Deskripsi Aplikasi Loopizz Pro</h2>
+        </div>
+
+        <div class="desc-box">
+          <h3>Tentang Loopizz Pro v3.0</h3>
+          <p>
+            <strong>Loopizz Pro</strong> adalah perangkat lunak desktop profesional berbasis Windows yang dirancang khusus untuk kreator konten YouTube, produser musik AI, pemilik channel musik/lofi/relaksasi/sholawat, serta tim produksi konten faceless yang membutuhkan alur kerja cepat dari nol hingga siap tayang.
+          </p>
+          <p>
+            Alih-alih membuka 6–8 aplikasi dan situs web berbeda (riset tren, downloader, pemisah vokal, generator musik AI, editor audio, penggabung MP3, software render video, dan pembuat thumbnail), <strong>Loopizz Pro</strong> menggabungkan seluruh rantai produksi tersebut ke dalam satu ruang kerja yang rapi, cepat, ringan, dan terhubung langsung antar modul hanya dengan 1 klik.
+          </p>
+        </div>
+
+        <div class="desc-box" style="border-left-color: #f59e0b;">
+          <h3>Deskripsi Singkat (Siap Pakai untuk Promosi / Katalog Produk)</h3>
+          <p>
+            <em>&ldquo;Loopizz Pro v3.0 — Aplikasi Desktop All-in-One untuk Kreator Musik &amp; Video YouTube! Dilengkapi Riset YouTube Realtime (Filter Subscriber + Auto-Translate), Overstem Audio Siap Suno (Preset Suno Rekomendasi All &amp; Studio Lirik), AI Song Maker Suno V6 &amp; Cover, Mastering 10-Band EQ, Merger Audio, Smart Metadata, Studio Video Looping 4K dengan FFmpeg Ter-bundle (tanpa install manual), Suno Downloader, hingga Upload YouTube &amp; AI Thumbnail Builder dalam 1 aplikasi portable siap pakai.&rdquo;</em>
+          </p>
+        </div>
+
+        <div class="value-grid">
+          <div class="value-card">
+            <h4>Portable &amp; Langsung Jalan</h4>
+            <p>FFmpeg &amp; FFprobe sudah tertanam di dalam paket aplikasi. Pengguna tinggal klik <code>.exe</code> tanpa ribet konfigurasi teknis.</p>
+          </div>
+          <div class="value-card">
+            <h4>Alur Kerja 1-Klik Antar Modul</h4>
+            <p>Kirim audio langsung dari Riset YT → Overstem → Buat Lagu Cover → Mastering → Workspace → Render Video tanpa pindah folder manual.</p>
+          </div>
+          <div class="value-card">
+            <h4>Multi-API Key &amp; Keamanan HWID</h4>
+            <p>Seluruh API Key terenkripsi AES-256-GCM khusus perangkat dan mendukung banyak key dengan rotasi otomatis saat kuota habis.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: DAFTAR FITUR LENGKAP -->
+      <section>
+        <div class="section-head">
+          <span class="section-num">02</span>
+          <h2>Daftar Fitur Lengkap Setiap Modul</h2>
+        </div>
+
+        <div class="feat-grid">
+          <!-- 1 -->
+          <div class="feat-card">
+            <div class="feat-top">
+              <h3 class="feat-title">1. Workspace (Studio Video Looping)</h3>
+              <span class="tag t-amber">Video Studio</span>
+            </div>
+            <ul>
+              <li>Input banyak video &amp; gambar latar, plus <strong>Video/Gambar Intro</strong> terpisah dengan kontrol waktu mulai musik.</li>
+              <li><strong>Audio Mixer + Sound FX Ambient</strong> (hujan, ombak, api unggun, kafe, atau custom upload).</li>
+              <li><strong>Spectrum Visualizer Realtime</strong> (Bar, Wave, Circular, dll.) dengan posisi &amp; warna bebas.</li>
+              <li><strong>Timestamp &amp; Chapter Otomatis</strong> siap salin ke deskripsi YouTube + tampilan daftar lagu di layar.</li>
+              <li><strong>Text Overlay</strong>, <strong>Video Effects</strong> (color grading, vignette, partikel), dan <strong>Auto Lyrics Whisper</strong>.</li>
+            </ul>
+          </div>
+
+          <!-- 2 -->
+          <div class="feat-card">
+            <div class="feat-top">
+              <h3 class="feat-title">2. Riset YT (Riset YouTube Realtime)</h3>
+              <span class="tag t-emerald">Market Research</span>
+            </div>
+            <ul>
+              <li>Tab <strong>Trending (50 Video)</strong>, <strong>Live Terbaru</strong>, <strong>Niche Finder</strong>, <strong>Tersimpan</strong>, dan <strong>List Download</strong>.</li>
+              <li><strong>Filter Subscriber:</strong> <code>Relevan</code>, <code>Terbanyak</code>, dan <code>Tersedikit</code> (ideal mencari topik viral dari channel kecil).</li>
+              <li><strong>Penyempurnaan Otomatis Kata Kunci</strong> (misal <code>musik</code> + Indonesia → <code>lagu populer terbaru Indonesia</code>) + <strong>Daftar Keterangan Keyword Populer Musik</strong>.</li>
+              <li><strong>Auto-Translate (ID → EN)</strong> otomatis saat memilih lokasi negara di luar Indonesia.</li>
+              <li>Analisa AI, Ekstrak Transkrip, Download MP4/MP3, dan kirim langsung ke <strong>Overstem</strong>.</li>
+            </ul>
+          </div>
+
+          <!-- 3 -->
+          <div class="feat-card">
+            <div class="feat-top">
+              <h3 class="feat-title">3. Overstem (Siap Suno &amp; Studio Lirik)</h3>
+              <span class="tag t-violet">Stem &amp; DSP</span>
+            </div>
+            <ul>
+              <li>Input fleksibel: upload audio lokal, tempel link YouTube, atau kirim 1-klik dari Riset YT.</li>
+              <li><strong>Preset <code>Suno Rekomendasi All</code></strong> (Musik 10%, Vokal 100%, +1.5st, 1.065x, Extreme Cloak, Split-Phase G1 Pro, Intro Trim 6s) + 6 preset DSP lainnya.</li>
+              <li>Pemisahan 4 jalur stem (Vokal, Drum, Bass, Lainnya) &amp; kontrol Key, Tempo, Formant, Polaritas, serta RVC.</li>
+              <li><strong>Studio Lirik Anti-Deteksi:</strong> Ekstrak lirik otomatis dari audio (Gemini AI), Silabifikasi, salin hasil, dan tombol <strong>Hapus Lirik</strong> 1-klik.</li>
+            </ul>
+          </div>
+
+          <!-- 4 -->
+          <div class="feat-card">
+            <div class="feat-top">
+              <h3 class="feat-title">4. Buat Lagu (AI Song Maker)</h3>
+              <span class="tag t-rose">Suno V6 Engine</span>
+            </div>
+            <ul>
+              <li>Mendukung model terbaru: <strong>Suno V6</strong>, <strong>V6 Wild</strong>, <strong>V6 Mini</strong>, <strong>V5.5</strong>, <strong>V5</strong>, <strong>V4.5+</strong>, <strong>V4.5</strong>, <strong>V4</strong>, dan <strong>V3.5</strong>.</li>
+              <li>2 Mode: <strong>Buat Lagu Orisinal</strong> &amp; <strong>Cover / Remix Audio</strong> (terintegrasi langsung dengan Overstem &amp; Mastering).</li>
+              <li>5 kelompok genre lengkap (Pop Indonesia, Dangdut Koplo, Sholawat, Lo-Fi, Jazz, Rock, Akustik, Cinematic, dll.).</li>
+              <li>Generator Lirik AI + fitur <strong>Silabifikasi</strong> lirik, <strong>Remaster 1-Klik</strong> (5 preset), dan <strong>Editor Kecepatan/Pitch</strong>.</li>
+            </ul>
+          </div>
+
+          <!-- 5 -->
+          <div class="feat-card">
+            <div class="feat-top">
+              <h3 class="feat-title">5. Mastering (10-Band EQ &amp; Waveform)</h3>
+              <span class="tag t-sky">Audio Studio</span>
+            </div>
+            <ul>
+              <li><strong>10-Band Equalizer (31 Hz – 16 kHz)</strong> + Stereo Width + 12 Preset profesional (<em>Warm Lofi, Bass Punch, Vocal Clear, Studio Master, Deep Sleep, Pop Modern, EDM</em>, dll.).</li>
+              <li>Editor timeline waveform: potong (cut/trim), salin, tempel, dan atur ulang bagian lagu.</li>
+              <li>Simpan hasil potongan ke <strong>List Download</strong>, export hasil mastering, atau kirim ke <strong>Buat Lagu (Cover)</strong>.</li>
+            </ul>
+          </div>
+
+          <!-- 6 -->
+          <div class="feat-card">
+            <div class="feat-top">
+              <h3 class="feat-title">6. Merger Audio Multi-Track</h3>
+              <span class="tag t-sky">Audio Merger</span>
+            </div>
+            <ul>
+              <li>Gabungkan puluhan file audio sekaligus (upload lokal atau impor langsung dari Workspace).</li>
+              <li>3 mode transisi: <strong>Gapless</strong> (tanpa jeda), <strong>Crossfade</strong> (halus), dan <strong>Gap</strong> (jeda hening).</li>
+              <li>Normalisasi volume otomatis &amp; output kualitas tinggi (<code>MP3</code>, <code>M4A</code>, <code>WAV</code>, <code>FLAC</code> hingga 320 kbps).</li>
+            </ul>
+          </div>
+
+          <!-- 7 -->
+          <div class="feat-card">
+            <div class="feat-top">
+              <h3 class="feat-title">7. Smart Metadata &amp; Cek Metadata Lagu</h3>
+              <span class="tag t-violet">Metadata Engine</span>
+            </div>
+            <ul>
+              <li>Bank metadata unik otomatis: kamera sinema asli (Sony FX3, Canon R5 C, RED, Blackmagic, DJI) + koordinat GPS global + timestamp realtime.</li>
+              <li>Suntik otomatis ke file video hasil render tanpa duplikasi.</li>
+              <li><strong>Cek &amp; Suntik Metadata Lagu:</strong> inspeksi tag ID3 (Title, Artist, ISRC, Copyright, Encoder) dan ganti metadata audio secara massal.</li>
+            </ul>
+          </div>
+
+          <!-- 8 -->
+          <div class="feat-card">
+            <div class="feat-top">
+              <h3 class="feat-title">8. Direct FFmpeg Render Engine</h3>
+              <span class="tag t-amber">High-Speed Render</span>
+            </div>
+            <ul>
+              <li><strong>FFmpeg &amp; FFprobe ter-bundle</strong> di dalam aplikasi (tidak perlu install terpisah).</li>
+              <li>Mode <strong>Stream Copy (<code>-c:v copy</code>)</strong> super cepat tanpa penurunan kualitas untuk video durasi 1–10+ jam.</li>
+              <li>Dukungan resolusi hingga <strong>4K 60fps</strong>, akselerasi GPU (NVENC/QSV/AMF), log realtime, dan tombol buka folder otomatis.</li>
+            </ul>
+          </div>
+
+          <!-- 9 -->
+          <div class="feat-card">
+            <div class="feat-top">
+              <h3 class="feat-title">9. Suno DL &amp; List Download Terpadu</h3>
+              <span class="tag t-violet">Downloader</span>
+            </div>
+            <ul>
+              <li>Unduh lagu dari link Suno dalam format <strong>Video MP4</strong>, <strong>Audio MP3/WAV</strong>, dan <strong>Lirik TXT</strong> beserta style prompt.</li>
+              <li><strong>List Download Terpadu:</strong> menyatukan seluruh hasil unduhan Suno DL, Riset YT, dan Hasil Cut Audio dalam satu layar dengan pemutar &amp; tombol kirim ke Workspace.</li>
+            </ul>
+          </div>
+
+          <!-- 10 -->
+          <div class="feat-card">
+            <div class="feat-top">
+              <h3 class="feat-title">10. Upload YT, AI Thumbnail &amp; Utility</h3>
+              <span class="tag t-rose">Publish &amp; System</span>
+            </div>
+            <ul>
+              <li><strong>Upload YouTube OAuth</strong> + Generator Judul, Deskripsi, Chapter Timestamp &amp; Tag SEO berbasis AI.</li>
+              <li><strong>AI Thumbnail Builder (1280×720)</strong> built-in siap download PNG.</li>
+              <li><strong>Cek Spesifikasi Sistem</strong>, 4 Tema Studio, <strong>Multi-API Key Vault AES-256</strong>, dan <strong>Pembersih Sampah Temp</strong> 1-klik.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: TARGET PENGGUNA -->
+      <section>
+        <div class="section-head">
+          <span class="section-num">03</span>
+          <h2>Cocok Digunakan Untuk Siapa?</h2>
+        </div>
+
+        <div class="audience-grid">
+          <div class="audience-card">
+            <strong>Kreator YouTube Musik, Lofi, Relaksasi &amp; Sholawat</strong>
+            <p>Membuat video kompilasi musik 1–10 jam lengkap dengan efek hujan, spectrum visualizer, chapter timestamp otomatis, dan render cepat.</p>
+          </div>
+          <div class="audience-card">
+            <strong>Produser Lagu AI &amp; Kreator Cover Suno</strong>
+            <p>Meriset lagu trending, memproses stem siap Suno lewat Overstem, menyusun lirik anti-deteksi, hingga membuat lagu/cover dengan Suno V6.</p>
+          </div>
+          <div class="audience-card">
+            <strong>Pemilik Channel Faceless &amp; Otomasi Konten</strong>
+            <p>Menganalisa niche potensial luar negeri (auto-translate ID→EN) dan mencari topik viral dari channel ber-subscriber kecil.</p>
+          </div>
+          <div class="audience-card">
+            <strong>Agensi &amp; Tim Produksi Banyak Channel</strong>
+            <p>Mempercepat produksi massal dengan Smart Metadata unik, Multi-API Key rotasi otomatis, dan pembersih file sementara bawaan.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: SPESIFIKASI & LISENSI -->
+      <section>
+        <div class="section-head">
+          <span class="section-num">04</span>
+          <h2>Spesifikasi Sistem &amp; Pilihan Paket Lisensi</h2>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th style="width:26%;">Komponen</th>
+              <th style="width:37%;">Spesifikasi Minimum</th>
+              <th style="width:37%;">Spesifikasi Rekomendasi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Sistem Operasi</strong></td>
+              <td>Windows 10 (64-bit)</td>
+              <td>Windows 10 / Windows 11 (64-bit)</td>
+            </tr>
+            <tr>
+              <td><strong>Prosesor (CPU)</strong></td>
+              <td>Intel Core i3 / AMD Ryzen 3 (4 Core)</td>
+              <td>Intel Core i5/i7 / AMD Ryzen 5/7 (6+ Core)</td>
+            </tr>
+            <tr>
+              <td><strong>Memori (RAM)</strong></td>
+              <td>8 GB RAM</td>
+              <td>16 GB RAM atau lebih</td>
+            </tr>
+            <tr>
+              <td><strong>Kartu Grafis (GPU)</strong></td>
+              <td>Integrated Graphics (Intel HD / Vega)</td>
+              <td>NVIDIA GTX/RTX (NVENC) / AMD AMF / Intel QSV</td>
+            </tr>
+            <tr>
+              <td><strong>Penyimpanan &amp; FFmpeg</strong></td>
+              <td>Min. 5 GB ruang kosong (FFmpeg sudah ter-bundle)</td>
+              <td>SSD dengan 20+ GB ruang kosong untuk render 4K</td>
+            </tr>
+            <tr>
+              <td><strong>Koneksi Internet</strong></td>
+              <td>Diperlukan untuk Riset YT, Buat Lagu AI &amp; Aktivasi</td>
+              <td>Koneksi stabil (Render &amp; Mastering berjalan lokal di PC)</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="tier-grid">
+          <div class="tier-card">
+            <div class="tier-name">Paket 3 Hari</div>
+            <div class="tier-desc">Uji coba penuh seluruh fitur profesional selama 3 hari.</div>
+          </div>
+          <div class="tier-card">
+            <div class="tier-name">Paket 1 Minggu</div>
+            <div class="tier-desc">Akses penuh semua modul studio selama 7 hari.</div>
+          </div>
+          <div class="tier-card">
+            <div class="tier-name">Paket 1 Bulan</div>
+            <div class="tier-desc">Ideal untuk produksi konten rutin bulanan tanpa batas.</div>
+          </div>
+          <div class="tier-card featured">
+            <div class="tier-name">Paket Lifetime</div>
+            <div class="tier-desc">Akses permanen seumur hidup terikat aman pada perangkat (HWID).</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span><strong>Loopizz Pro v3.0</strong> — All-in-One Video Looping, Audio AI &amp; YouTube Content Studio</span>
+      <span>Dokumen Deskripsi &amp; Fitur Resmi</span>
+    </footer>
+  </div>
+</body>
+</html>

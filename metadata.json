@@ -1,0 +1,8 @@
+{
+  "name": "Remix Loopizz Pro 4.4 macOS",
+  "description": "Loopizz Pro: Aplikasi desktop pembuat looping video, audio mixer, spektrum reaktif, suntik metadata otentik kamera/GPS, dan otomasi YouTube dengan FFmpeg.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

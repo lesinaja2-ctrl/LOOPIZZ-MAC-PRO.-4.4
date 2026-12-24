@@ -1,0 +1,120 @@
+{
+  "name": "loopizz-pro",
+  "private": true,
+  "version": "3.0.0",
+  "description": "Loopizz Pro - Looping Video, Audio Mixer & Rich Metadata Studio",
+  "author": "Loopizz Pro Studio",
+  "type": "module",
+  "main": "electron.cjs",
+  "scripts": {
+    "dev": "tsx server.ts",
+    "start": "node server.js",
+    "build": "vite build && esbuild server.ts --platform=node --bundle --format=esm --outfile=server.js --external:express --external:dotenv --external:@google/genai --external:vite --external:./ffmpegRunner.cjs --external:./ytResearch.cjs --external:./sunoDownloader.cjs --external:./audioCutter.cjs --external:./kieMusicService.cjs --external:./apiKeyPool.cjs --external:./overstemService.cjs --external:./murotalService.cjs --external:./quranTranslationsCatalog.cjs",
+    "preview": "vite preview",
+    "clean": "rm -rf dist server.js",
+    "lint": "tsc --noEmit",
+    "electron:dev": "node launch-portable.cjs",
+    "dist:win": "npm run build && electron-builder --win --x64",
+    "dist:mac": "npm run build && node scripts/dist-mac.cjs",
+    "admin": "node admin-panel/admin-server.cjs",
+    "dist:admin": "electron-builder --win --x64 --config admin-panel/electron-builder.admin.json"
+  },
+  "build": {
+    "appId": "com.loopizz.pro",
+    "productName": "Loopizz Pro",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron.cjs",
+      "preload.cjs",
+      "ffmpegRunner.cjs",
+      "particleGenerator.cjs",
+      "spectrumGenerator.cjs",
+      "ytResearch.cjs",
+      "sunoDownloader.cjs",
+      "audioCutter.cjs",
+      "kieMusicService.cjs",
+      "apiKeyPool.cjs",
+      "overstemService.cjs",
+      "murotalService.cjs",
+      "quranTranslationsCatalog.cjs",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "node_modules/ffmpeg-static/**/*",
+      "node_modules/ffprobe-static/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "bin/ffmpeg",
+        "to": "ffmpeg",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "afterPack": "scripts/afterPack.cjs",
+    "win": {
+      "target": ["nsis", "portable"],
+      "icon": "public/assets/aistudio/app-icon.ico"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": ["arm64", "x64"]
+        }
+      ],
+      "icon": "public/assets/aistudio/Logo__L__Biru_dengan_Ikon_Loop_Video_61ce2235.png",
+      "category": "public.app-category.video",
+      "artifactName": "${productName}-${version}-mac-${arch}.${ext}",
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false,
+      "darkModeSupport": true
+    },
+    "dmg": {
+      "title": "${productName} ${version}",
+      "sign": false,
+      "contents": [
+        { "x": 130, "y": 220 },
+        { "x": 410, "y": 220, "type": "link", "path": "/Applications" }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  },
+  "dependencies": {
+    "@distube/ytdl-core": "^5.2.1",
+    "@google/genai": "^3.2.0",
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/canvas-confetti": "^1.9.0",
+    "@vitejs/plugin-react": "^6.1.1",
+    "canvas-confetti": "^1.9.4",
+    "dotenv": "^17.2.3",
+    "express": "^4.21.2",
+    "ffmpeg-static": "^5.3.0",
+    "ffprobe-static": "^3.1.0",
+    "lucide-react": "^0.546.0",
+    "motion": "^12.23.24",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "vite": "^8.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "autoprefixer": "^10.4.21",
+    "esbuild": "^0.28.0",
+    "tailwindcss": "^4.3.3",
+    "tsx": "^4.21.0",
+    "typescript": "^7.0.2",
+    "@types/express": "^4.17.21"
+  }
+}

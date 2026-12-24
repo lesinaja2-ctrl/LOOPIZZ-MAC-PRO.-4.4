@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loopizz Pro — Admin Panel Penjual (Terpisah)</title>
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: #121216;
+      --surface-2: #18181d;
+      --border: #27272f;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --emerald: #10b981;
+      --cyan: #22d3ee;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+    .container { max-width: 1060px; margin: 0 auto; padding: 24px 18px 48px; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding: 14px 18px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; margin-bottom: 20px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-icon {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: linear-gradient(135deg, rgba(245,158,11,.24), rgba(249,115,22,.18));
+      border: 1px solid rgba(245,158,11,.45); color: var(--amber);
+      display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 17px;
+    }
+    .badge {
+      display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px;
+      font-size: 10px; font-weight: 800; letter-spacing: .04em;
+      background: var(--amber-soft); color: #fcd34d; border: 1px solid rgba(245,158,11,.35);
+    }
+    .subtitle { font-size: 12px; color: var(--muted); }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 20px; margin-bottom: 18px;
+    }
+    .login-wrap { max-width: 440px; margin: 70px auto; }
+    .card-title { font-size: 14px; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+    @media (max-width: 720px) {
+      .grid-2, .grid-4 { grid-template-columns: 1fr; }
+    }
+    .stat-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px;
+    }
+    .stat-label { font-size: 11px; color: var(--muted); }
+    .stat-val { font-size: 22px; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    label { display: block; font-size: 12px; font-weight: 600; color: #d4d4d8; margin-bottom: 6px; }
+    .label-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+    .label-row label { margin-bottom: 0; }
+    input, select {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      background: #09090c; border: 1px solid #30303a; color: var(--text);
+      font-size: 13px; outline: none; transition: border-color .15s;
+    }
+    input:focus, select:focus { border-color: var(--amber); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 16px; border-radius: 10px; font-size: 12px; font-weight: 700;
+      border: 1px solid transparent; cursor: pointer; transition: all .15s;
+    }
+    .btn:disabled { opacity: .45; cursor: not-allowed; }
+    .btn-primary {
+      background: linear-gradient(90deg, #f59e0b, #f97316); color: #09090b;
+    }
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.08); }
+    .btn-secondary {
+      background: var(--surface-2); border-color: var(--border); color: var(--text);
+    }
+    .btn-secondary:hover:not(:disabled) { background: #23232b; }
+    .btn-emerald {
+      background: rgba(16,185,129,.16); border-color: rgba(16,185,129,.4); color: #6ee7b7;
+    }
+    .btn-emerald:hover:not(:disabled) { background: rgba(16,185,129,.26); }
+    .btn-danger {
+      background: rgba(239,68,68,.14); border-color: rgba(239,68,68,.38); color: #fca5a5;
+    }
+    .btn-danger:hover:not(:disabled) { background: rgba(239,68,68,.24); }
+    .btn-sm { padding: 6px 10px; font-size: 11px; border-radius: 8px; }
+    .link-btn {
+      background: none; border: none; padding: 0; font-size: 11px; font-weight: 600;
+      cursor: pointer; color: var(--amber);
+    }
+    .link-btn.cyan { color: var(--cyan); }
+    .link-btn:hover { text-decoration: underline; }
+    .alert {
+      padding: 10px 13px; border-radius: 10px; font-size: 12px; margin-top: 12px;
+      border: 1px solid transparent;
+    }
+    .alert-err { background: rgba(239,68,68,.12); border-color: rgba(239,68,68,.35); color: #fca5a5; }
+    .alert-ok { background: rgba(16,185,129,.12); border-color: rgba(16,185,129,.35); color: #6ee7b7; }
+    .key-box {
+      margin-top: 14px; padding: 14px; border-radius: 12px;
+      background: rgba(16,185,129,.08); border: 1px solid rgba(16,185,129,.35);
+    }
+    .key-display {
+      font-size: 16px; font-weight: 800; color: #6ee7b7; letter-spacing: .04em;
+      word-break: break-all; padding: 10px 12px; border-radius: 8px;
+      background: #09090c; border: 1px solid rgba(16,185,129,.25); margin: 8px 0 10px;
+      user-select: all;
+    }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #1e1e25; }
+    th { background: #141419; color: var(--muted); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(255,255,255,.02); }
+    .pill {
+      display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 700;
+      background: rgba(245,158,11,.14); color: #fcd34d; border: 1px solid rgba(245,158,11,.3);
+      white-space: nowrap;
+    }
+    .pill-life { background: rgba(34,211,238,.14); color: #67e8f9; border-color: rgba(34,211,238,.3); }
+    .pill-active { background: rgba(16,185,129,.14); color: #6ee7b7; border-color: rgba(16,185,129,.3); }
+    .pill-exp { background: rgba(239,68,68,.14); color: #fca5a5; border-color: rgba(239,68,68,.3); }
+    .hidden { display: none !important; }
+    .row-actions { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; }
+    .hint { font-size: 11px; color: var(--muted); margin-top: 5px; }
+  </style>
+</head>
+<body>
+  <!-- LOGIN VIEW -->
+  <div id="loginView" class="container login-wrap">
+    <div class="card">
+      <div class="brand" style="margin-bottom: 18px;">
+        <div class="brand-icon">LP</div>
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <strong style="font-size:16px;">Loopizz Admin Panel</strong>
+            <span class="badge">KHUSUS PENJUAL</span>
+          </div>
+          <div class="subtitle">Aplikasi terpisah — tidak pernah ikut ke file pembeli</div>
+        </div>
+      </div>
+
+      <div id="serverWarn" class="alert alert-err hidden" style="margin-top:0;margin-bottom:14px;"></div>
+
+      <form id="loginForm">
+        <label for="pinInput">Password Keamanan Penjual:</label>
+        <input id="pinInput" type="password" placeholder="Masukkan password penjual..." autocomplete="current-password" required />
+        <button id="loginBtn" type="submit" class="btn btn-primary" style="width:100%;margin-top:12px;">
+          Buka Admin Panel
+        </button>
+        <div id="loginErr" class="alert alert-err hidden"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MAIN ADMIN DASHBOARD -->
+  <div id="dashboardView" class="container hidden">
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-icon">LP</div>
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong style="font-size:16px;">Loopizz Pro — Admin Panel Penjual</strong>
+            <span class="badge">STANDALONE</span>
+          </div>
+          <div class="subtitle">Generator Lisensi 1 HWID &amp; Manajemen Data Pembeli (Terpisah dari Aplikasi Utama)</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <button id="exportCsvBtn" type="button" class="btn btn-secondary btn-sm">Export CSV</button>
+        <button id="refreshBtn" type="button" class="btn btn-secondary btn-sm">Refresh</button>
+        <button id="logoutBtn" type="button" class="btn btn-danger btn-sm">Kunci Panel</button>
+      </div>
+    </div>
+
+    <div class="grid-4">
+      <div class="stat-box">
+        <div class="stat-label">Total Pembeli Tercatat</div>
+        <div id="statTotal" class="stat-val">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Paket Lifetime</div>
+        <div id="statLifetime" class="stat-val" style="color:#67e8f9;">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Paket Berjangka / Trial</div>
+        <div id="statTimed" class="stat-val" style="color:#fcd34d;">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">HWID PC Penjual</div>
+        <div id="statMyHwid" class="mono" style="font-size:12px;color:#a1a1aa;margin-top:8px;">-</div>
+      </div>
+    </div>
+
+    <!-- GENERATOR CARD -->
+    <div class="card">
+      <div class="card-title">
+        <span>Generator Kunci Lisensi Pembeli (1 HWID)</span>
+        <span class="subtitle">Semua kunci kompatibel langsung dengan Loopizz Pro.exe</span>
+      </div>
+
+      <form id="genForm">
+        <div class="grid-2" style="margin-bottom:14px;">
+          <div>
+            <div class="label-row">
+              <label for="hwidInput">Hardware ID (HWID) Pembeli *</label>
+              <div style="display:flex;gap:10px;">
+                <button id="pasteHwidBtn" type="button" class="link-btn">Tempel</button>
+                <button id="useMyHwidBtn" type="button" class="link-btn cyan">HWID PC Ini</button>
+              </div>
+            </div>
+            <input id="hwidInput" class="mono" type="text" placeholder="Contoh: LPZ-8F29-D4B1-7A6C-90EE" required />
+            <div class="hint">Pembeli menyalin HWID dari layar aktivasi Loopizz Pro.</div>
+          </div>
+
+          <div>
+            <label for="tierSelect">Pilihan Paket Lisensi *</label>
+            <select id="tierSelect">
+              <option value="trial1h">Uji Coba 1 Jam (1 HWID)</option>
+              <option value="trial6h">Uji Coba 6 Jam (1 HWID)</option>
+              <option value="trial24h">Paket 1 Hari / 24 Jam (1 HWID)</option>
+              <option value="trial3d">Paket 3 Hari / 72 Jam (1 HWID)</option>
+              <option value="trial7d">Paket 1 Minggu / 7 Hari (1 HWID)</option>
+              <option value="trial30d">Paket 1 Bulan / 30 Hari (1 HWID)</option>
+              <option value="pro" selected>Loopizz Pro Lifetime (1 HWID / Single PC)</option>
+              <option value="studio">Loopizz Studio Enterprise Lifetime (1 HWID)</option>
+            </select>
+            <div class="hint">Mendukung uji coba, paket harian/mingguan/bulanan, hingga Lifetime.</div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:14px;">
+          <div>
+            <label for="emailInput">Email Pembeli (Opsional)</label>
+            <input id="emailInput" type="email" placeholder="Contoh: pembeli@gmail.com" />
+          </div>
+          <div>
+            <label for="noteInput">Nama / WhatsApp / Catatan (Opsional)</label>
+            <input id="noteInput" type="text" placeholder="Contoh: Budi · 0812xxxx · Transfer BCA" />
+          </div>
+        </div>
+
+        <button id="genBtn" type="submit" class="btn btn-primary">
+          Buat Kunci Lisensi
+        </button>
+      </form>
+
+      <div id="genErr" class="alert alert-err hidden"></div>
+
+      <div id="resultBox" class="key-box hidden">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <strong style="font-size:13px;color:#6ee7b7;">Kunci Lisensi Siap Dikirim ke Pembeli</strong>
+          <span id="resultTierLabel" class="pill"></span>
+        </div>
+        <div id="resultKey" class="key-display mono"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="copyKeyBtn" type="button" class="btn btn-emerald btn-sm">Salin Kunci Lisensi</button>
+          <button id="copyWaBtn" type="button" class="btn btn-secondary btn-sm">Salin Pesan WhatsApp Siap Kirim</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- BUYERS TABLE CARD -->
+    <div class="card">
+      <div class="card-title">
+        <span>Daftar Lisensi &amp; HWID Pembeli</span>
+        <input id="searchInput" type="text" placeholder="Cari email, HWID, catatan, atau kunci..." style="max-width:290px;padding:7px 11px;font-size:12px;" />
+      </div>
+
+      <div id="tableNotice" class="alert alert-ok hidden" style="margin-top:0;margin-bottom:12px;"></div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Email / Catatan</th>
+              <th>Hardware ID (HWID)</th>
+              <th>Paket</th>
+              <th>Kunci Lisensi</th>
+              <th>Status</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="buyersTbody">
+            <tr><td colspan="6" style="text-align:center;color:#71717a;padding:24px;">Belum ada data lisensi pembeli.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div id="dbPathHint" class="hint" style="margin-top:10px;"></div>
+    </div>
+  </div>
+
+  <script>
+    let adminToken = '';
+    let machineHwid = '';
+    let buyersList = [];
+    let lastGenerated = null;
+
+    const $ = (id) => document.getElementById(id);
+
+    function formatTier(tier) {
+      const map = {
+        trial1h: '1 Jam', trial_1h: '1 Jam',
+        trial6h: '6 Jam', trial_6h: '6 Jam',
+        trial24h: '1 Hari (24 Jam)', trial_24h: '1 Hari (24 Jam)',
+        trial3d: '3 Hari', trial_3d: '3 Hari',
+        trial7d: '1 Minggu (7 Hari)', trial_7d: '1 Minggu (7 Hari)',
+        trial30d: '1 Bulan (30 Hari)', trial_30d: '1 Bulan (30 Hari)',
+        pro: 'Pro Lifetime', pro_single_hwid: 'Pro Lifetime',
+        studio: 'Studio Lifetime', studio_lifetime: 'Studio Lifetime',
+      };
+      return map[tier] || tier || 'Pro';
+    }
+
+    function isLifetime(tier) {
+      return ['pro', 'pro_single_hwid', 'studio', 'studio_lifetime'].includes(tier);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    let apiBaseUrl = '';
+
+    async function resolveApiBase() {
+      const candidates = [];
+      if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+        candidates.push('');
+      }
+      candidates.push('http://127.0.0.1:3099', 'http://127.0.0.1:3100', 'http://127.0.0.1:3101', 'http://127.0.0.1:3102');
+
+      for (const base of candidates) {
+        try {
+          const res = await fetch(`${base}/api/admin/health`, { cache: 'no-store' });
+          if (res.ok) {
+            const d = await res.json().catch(() => ({}));
+            if (d && d.service === 'loopizz-admin-panel') {
+              apiBaseUrl = base;
+              return true;
+            }
+          }
+        } catch {}
+      }
+      return false;
+    }
+
+    async function api(url, opts = {}) {
+      if (!apiBaseUrl && window.location.protocol === 'file:') {
+        await resolveApiBase();
+      }
+      const headers = Object.assign({ 'Content-Type': 'application/json' }, opts.headers || {});
+      if (adminToken) headers['X-Admin-Token'] = adminToken;
+      const res = await fetch(`${apiBaseUrl}${url}`, Object.assign({}, opts, { headers }));
+      const data = await res.json().catch(() => ({}));
+      return { ok: res.ok, status: res.status, data };
+    }
+
+    function renderStats() {
+      $('statTotal').textContent = buyersList.length;
+      const lifeCount = buyersList.filter((b) => isLifetime(b.tier)).length;
+      $('statLifetime').textContent = lifeCount;
+      $('statTimed').textContent = buyersList.length - lifeCount;
+      $('statMyHwid').textContent = machineHwid || '-';
+    }
+
+    function renderTable() {
+      const q = ($('searchInput').value || '').trim().toLowerCase();
+      const filtered = buyersList.filter((b) => {
+        if (!q) return true;
+        return (
+          (b.email || '').toLowerCase().includes(q) ||
+          (b.note || '').toLowerCase().includes(q) ||
+          (b.hwid || '').toLowerCase().includes(q) ||
+          (b.licenseKey || '').toLowerCase().includes(q) ||
+          formatTier(b.tier).toLowerCase().includes(q)
+        );
+      });
+
+      const tbody = $('buyersTbody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#71717a;padding:24px;">Tidak ada data lisensi yang cocok.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((b) => {
+        const tierLabel = formatTier(b.tier);
+        const tierCls = isLifetime(b.tier) ? 'pill pill-life' : 'pill';
+        const statusLabel = b.status === 'active' ? 'Aktif' : b.status === 'expired' ? 'Habis' : 'Diterbitkan';
+        const statusCls = b.status === 'active' ? 'pill pill-active' : b.status === 'expired' ? 'pill pill-exp' : 'pill';
+        const subNote = b.note ? `<div style="font-size:11px;color:#a1a1aa;margin-top:2px;">${escapeHtml(b.note)}</div>` : '';
+        return `
+          <tr>
+            <td>
+              <div><strong>${escapeHtml(b.email || '(Tanpa email)')}</strong></div>
+              ${subNote}
+            </td>
+            <td class="mono" style="color:#fcd34d;">${escapeHtml(b.hwid)}</td>
+            <td><span class="${tierCls}">${escapeHtml(tierLabel)}</span></td>
+            <td class="mono" style="color:#6ee7b7;">${escapeHtml(b.licenseKey)}</td>
+            <td><span class="${statusCls}">${statusLabel}</span></td>
+            <td>
+              <div class="row-actions">
+                <button type="button" class="btn btn-secondary btn-sm" data-copy="${escapeHtml(b.licenseKey)}">Salin</button>
+                <button type="button" class="btn btn-danger btn-sm" data-release-hwid="${escapeHtml(b.hwid)}" data-release-key="${escapeHtml(b.licenseKey)}">Lepas</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function showNotice(msg) {
+      const el = $('tableNotice');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      setTimeout(() => el.classList.add('hidden'), 3500);
+    }
+
+    $('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      $('loginErr').classList.add('hidden');
+      $('loginBtn').disabled = true;
+      try {
+        const pin = $('pinInput').value.trim();
+        const { ok, data } = await api('/api/admin/login', {
+          method: 'POST',
+          body: JSON.stringify({ sellerPin: pin }),
+        });
+        if (!ok || !data.success) {
+          $('loginErr').textContent = data.message || 'Password salah.';
+          $('loginErr').classList.remove('hidden');
+          $('pinInput').value = '';
+          $('pinInput').focus();
+          return;
+        }
+        adminToken = data.token;
+        machineHwid = data.machineHwid || '';
+        buyersList = Array.isArray(data.buyers) ? data.buyers : [];
+        $('dbPathHint').textContent = data.registryPath ? `Database lokal penjual: ${data.registryPath}` : '';
+        $('loginView').classList.add('hidden');
+        $('dashboardView').classList.remove('hidden');
+        renderStats();
+        renderTable();
+      } catch (err) {
+        const connected = await resolveApiBase();
+        if (connected) {
+          $('loginErr').textContent = 'Server Admin Panel ditemukan. Silakan klik "Buka Admin Panel" sekali lagi.';
+        } else {
+          $('loginErr').textContent =
+            window.location.protocol === 'file:'
+              ? 'Jangan buka index.html langsung. Klik ganda file "Buka_Admin_Panel.bat" (atau jalankan "npm run admin" di terminal) lalu biarkan jendela hitam tetap terbuka.'
+              : 'Server Admin Panel belum berjalan atau jendela CMD-nya sudah ditutup. Jalankan ulang "Buka_Admin_Panel.bat" (atau "npm run admin").';
+        }
+        $('loginErr').classList.remove('hidden');
+      } finally {
+        $('loginBtn').disabled = false;
+      }
+    });
+
+    $('logoutBtn').addEventListener('click', async () => {
+      await api('/api/admin/logout', { method: 'POST' }).catch(() => {});
+      adminToken = '';
+      $('pinInput').value = '';
+      $('resultBox').classList.add('hidden');
+      $('dashboardView').classList.add('hidden');
+      $('loginView').classList.remove('hidden');
+      $('pinInput').focus();
+    });
+
+    $('refreshBtn').addEventListener('click', async () => {
+      const { ok, data } = await api('/api/admin/licenses', { method: 'POST', body: '{}' });
+      if (ok && data.success) {
+        buyersList = data.buyers || [];
+        renderStats();
+        renderTable();
+        showNotice('Daftar pembeli berhasil diperbarui.');
+      }
+    });
+
+    $('pasteHwidBtn').addEventListener('click', async () => {
+      try {
+        const text = await navigator.clipboard.readText();
+        if (text) $('hwidInput').value = text.trim().toUpperCase();
+      } catch {}
+    });
+
+    $('useMyHwidBtn').addEventListener('click', () => {
+      if (machineHwid) $('hwidInput').value = machineHwid;
+    });
+
+    $('genForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      $('genErr').classList.add('hidden');
+      const buyerHwid = $('hwidInput').value.trim().toUpperCase();
+      const tier = $('tierSelect').value;
+      const buyerEmail = $('emailInput').value.trim();
+      const buyerNote = $('noteInput').value.trim();
+      if (!buyerHwid) {
+        $('genErr').textContent = 'Hardware ID (HWID) pembeli wajib diisi.';
+        $('genErr').classList.remove('hidden');
+        return;
+      }
+      $('genBtn').disabled = true;
+      try {
+        const { ok, data } = await api('/api/admin/generate-license', {
+          method: 'POST',
+          body: JSON.stringify({ buyerHwid, tier, buyerEmail, buyerNote }),
+        });
+        if (!ok || !data.success) {
+          $('genErr').textContent = data.message || 'Gagal membuat kunci lisensi.';
+          $('genErr').classList.remove('hidden');
+          return;
+        }
+        lastGenerated = data;
+        $('resultKey').textContent = data.licenseKey;
+        $('resultTierLabel').textContent = formatTier(data.tier);
+        $('resultBox').classList.remove('hidden');
+        buyersList = Array.isArray(data.buyers) ? data.buyers : buyersList;
+        renderStats();
+        renderTable();
+      } catch {
+        $('genErr').textContent = 'Terjadi kesalahan saat menghubungi server admin.';
+        $('genErr').classList.remove('hidden');
+      } finally {
+        $('genBtn').disabled = false;
+      }
+    });
+
+    $('copyKeyBtn').addEventListener('click', async () => {
+      if (!lastGenerated?.licenseKey) return;
+      await navigator.clipboard.writeText(lastGenerated.licenseKey);
+      $('copyKeyBtn').textContent = 'Tersalin!';
+      setTimeout(() => { $('copyKeyBtn').textContent = 'Salin Kunci Lisensi'; }, 1800);
+    });
+
+    $('copyWaBtn').addEventListener('click', async () => {
+      if (!lastGenerated?.licenseKey) return;
+      const msg = [
+        'Halo kak, terima kasih sudah order *Loopizz Pro*!',
+        '',
+        `Paket: *${formatTier(lastGenerated.tier)}*`,
+        `Hardware ID: \`${lastGenerated.buyerHwid}\``,
+        `Kunci Lisensi: *${lastGenerated.licenseKey}*`,
+        '',
+        'Cara aktivasi:',
+        '1. Buka Loopizz Pro',
+        '2. Masukkan Email & tempel Kunci Lisensi di atas',
+        '3. Klik Aktivasi — selesai!',
+      ].join('\n');
+      await navigator.clipboard.writeText(msg);
+      $('copyWaBtn').textContent = 'Pesan WA Tersalin!';
+      setTimeout(() => { $('copyWaBtn').textContent = 'Salin Pesan WhatsApp Siap Kirim'; }, 2000);
+    });
+
+    $('searchInput').addEventListener('input', renderTable);
+
+    $('buyersTbody').addEventListener('click', async (e) => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      const copyVal = btn.getAttribute('data-copy');
+      if (copyVal) {
+        await navigator.clipboard.writeText(copyVal);
+        const old = btn.textContent;
+        btn.textContent = 'Tersalin';
+        setTimeout(() => { btn.textContent = old; }, 1400);
+        return;
+      }
+      const relHwid = btn.getAttribute('data-release-hwid');
+      const relKey = btn.getAttribute('data-release-key') || '';
+      if (relHwid) {
+        btn.disabled = true;
+        const { ok, data } = await api('/api/admin/release-license', {
+          method: 'POST',
+          body: JSON.stringify({ buyerHwid: relHwid, licenseKey: relKey }),
+        });
+        btn.disabled = false;
+        if (ok && data.success) {
+          buyersList = data.buyers || [];
+          renderStats();
+          renderTable();
+          showNotice(data.message || `Lisensi ${relHwid} berhasil dilepas.`);
+        }
+      }
+    });
+
+    $('exportCsvBtn').addEventListener('click', async () => {
+      const res = await fetch(`${apiBaseUrl}/api/admin/export-csv`, {
+        headers: { 'X-Admin-Token': adminToken },
+      });
+      if (!res.ok) return;
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'loopizz_daftar_lisensi_pembeli.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+
+    resolveApiBase().then((ok) => {
+      if (!ok) {
+        $('serverWarn').textContent =
+          window.location.protocol === 'file:'
+            ? 'Anda membuka file HTML langsung (file://). Tutup tab ini lalu klik ganda "Buka_Admin_Panel.bat" di folder utama (atau jalankan "npm run admin") agar server Admin Panel aktif.'
+            : 'Server Admin Panel belum terhubung. Pastikan "Buka_Admin_Panel.bat" atau perintah "npm run admin" sedang berjalan di terminal.';
+        $('serverWarn').classList.remove('hidden');
+      }
+    });
+
+    $('pinInput').focus();
+  </script>
+</body>
+</html>

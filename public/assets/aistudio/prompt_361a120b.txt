@@ -1,0 +1,10 @@
+Bisakah kamu membuatkan skrip/naskah/prompt untuk membuat landing page atau halaman promosi untuk produk aplikasi Loopizz ini,yang akan saya buat di build baru google ai studio atau langsung dibuatkan disini?
+Jadi User membuka halaman landing page ini yang berisi tentang aplikasi loopizz,fitur fiturnya serta apapun itu yang bisa menarik pembeli untuk membeli aplikasi loopizz ini. 
+Ada halaman checkout juga, harga aplikasi Rp.100000 (seratus ribu rupuah), Tapi sebelum melakukan checkout Buyer wajib download aplikasi dulu. 'https://drive.google.com/file/d/17uMT6qQqnbSvMhaXXnSzromzYV3n4o5K/view?usp=sharing'
+setelah user checkout dan melakukan pembayaran.maka user/buyer wajib upload bukti pembayaran dihalaman checkout juga, dan klik tombol konfirmasi yang mengirim transaksi dan bukti pembayaran ke whatsapp admin (085641231020).
+Buat dengan tampilan yang menarik, deploy ke vercel
+Pembayaran melalui Qris yang saya upload disini.
+Apa saja yang harus saya siapkan?
+Ingat jangan menyentuh aplikasi Loopizz Pro ini, aplikasi sudah berjalan baik.!Bila harus dibuat disini pisahkan aplikasi loopizz dengan halaman landing page,dan kalau tidak bisa dibuat langsung disini, buatkan promptnya saja untuk saya build di new apps google ai studio
+
+

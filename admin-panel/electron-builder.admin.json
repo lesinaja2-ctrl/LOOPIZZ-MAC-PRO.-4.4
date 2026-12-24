@@ -1,0 +1,22 @@
+{
+  "appId": "com.loopizz.adminpanel",
+  "productName": "Loopizz Admin Panel",
+  "directories": {
+    "output": "release-admin"
+  },
+  "extraMetadata": {
+    "main": "admin-panel/admin-electron.cjs"
+  },
+  "files": [
+    "admin-panel/**/*",
+    "public/assets/aistudio/app-icon.ico",
+    "package.json",
+    "!node_modules/ffmpeg-static/**/*",
+    "!node_modules/ffprobe-static/**/*",
+    "!dist/**/*"
+  ],
+  "win": {
+    "target": ["portable"],
+    "icon": "public/assets/aistudio/app-icon.ico"
+  }
+}

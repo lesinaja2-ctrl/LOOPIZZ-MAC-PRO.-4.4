@@ -1,0 +1,96 @@
+name: Build macOS DMG
+
+on:
+  workflow_dispatch:
+    inputs:
+      arch:
+        description: 'Target arsitektur macOS'
+        required: true
+        default: 'both'
+        type: choice
+        options:
+          - both
+          - arm64
+          - x64
+
+permissions:
+  contents: read
+
+jobs:
+  build-dmg:
+    name: Build DMG (${{ matrix.label }})
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: arm64
+            label: Apple Silicon M1-M4 (arm64)
+            runner: macos-latest
+          - arch: x64
+            label: Intel Mac (x64)
+            runner: macos-15-intel
+
+    steps:
+      - name: Cek apakah arsitektur ini dipilih
+        id: check
+        run: |
+          SELECTED="${{ inputs.arch || 'both' }}"
+          if [ "$SELECTED" = "both" ] || [ "$SELECTED" = "${{ matrix.arch }}" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout repository
+        if: steps.check.outputs.run == 'true'
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        if: steps.check.outputs.run == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        if: steps.check.outputs.run == 'true'
+        run: |
+          npm install --legacy-peer-deps
+          npm install --no-save --legacy-peer-deps electron electron-builder
+
+      - name: Verifikasi binary FFmpeg & FFprobe untuk ${{ matrix.arch }}
+        if: steps.check.outputs.run == 'true'
+        run: |
+          FFMPEG_BIN=$(node -e "console.log(require('ffmpeg-static') || '')")
+          FFPROBE_BIN=$(node -e "console.log(require('ffprobe-static').path || '')")
+          echo "FFMPEG_BIN=$FFMPEG_BIN"
+          echo "FFPROBE_BIN=$FFPROBE_BIN"
+          test -f "$FFMPEG_BIN"
+          test -f "$FFPROBE_BIN"
+          chmod +x "$FFMPEG_BIN" "$FFPROBE_BIN"
+          file "$FFMPEG_BIN"
+          file "$FFPROBE_BIN"
+
+      - name: Build aplikasi & paket .dmg (${{ matrix.arch }})
+        if: steps.check.outputs.run == 'true'
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: |
+          npm run build
+          node scripts/dist-mac.cjs --${{ matrix.arch }} --publish never
+
+      - name: Pastikan izin eksekusi binary di dalam .app
+        if: steps.check.outputs.run == 'true'
+        run: |
+          ls -lh release/
+          find release -maxdepth 2 -name "*.dmg"
+          find release -type f \( -name "ffmpeg" -o -name "ffprobe" \) -exec chmod +x {} \; -exec file {} \;
+
+      - name: Upload artifact DMG (${{ matrix.arch }})
+        if: steps.check.outputs.run == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: Loopizz-Pro-macOS-${{ matrix.arch }}
+          path: release/*.dmg
+          if-no-files-found: error
+          retention-days: 30
